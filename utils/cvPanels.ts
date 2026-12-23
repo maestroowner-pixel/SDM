@@ -4,7 +4,7 @@
 //
 // The screen passes what it already computed for the other designs (sorted
 // records, QR codes, header lines), so sorting and QR rules stay in one place.
-import { formatDate, allPhones } from './helpers';
+import { formatDate, allPhones, rateLabelKey } from './helpers';
 import { t } from './i18n';
 
 export interface PanelsCvContext {
@@ -92,7 +92,7 @@ export const buildPanelsCvHtml = (c: PanelsCvContext): string => {
   const career = panel(t('personal.sections.careerPreferences'), rows([
     [t('personal.fields.appliedPosition'), esc(c.positionLine)],
     [t('personal.fields.vesselType'), esc(c.vesselTypeLine)],
-    [t('personal.fields.minDayRate'), esc(String(c.dayRateLine || '').trim())],
+    [t(rateLabelKey(p)), esc(String(c.dayRateLine || '').trim())],
     [t('personal.fields.availabilityDate'), p.availabilityDate ? formatDate(p.availabilityDate) : ''],
   ]));
 

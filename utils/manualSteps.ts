@@ -130,10 +130,10 @@ export const MANUAL_STEPS: StepGroup[] = [
             note: 'It is shown under your name in the CV and in the QR code.',
           },
           {
-            t: 'Set your day rate and availability',
+            t: 'Set your expected pay and availability',
             steps: [
               '**Edit Personal Information**',
-              'Type the minimum day rate and pick the currency; tick negotiable if it is',
+              'Type the minimum pay, pick the currency and whether it is per day or per month; tick negotiable if it is',
               'Set the date you are available from',
               '**Save Changes**',
             ],

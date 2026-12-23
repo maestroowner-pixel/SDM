@@ -108,6 +108,7 @@ export interface PersonalInfo {
   minDayRate: string;         
   minDayRateCurrency: string; 
   isRateNegotiable: boolean;  
+  rateUnit?: 'day' | 'month';
   photo: string;
   nearestAirport: string;        
   availabilityDate: string;      

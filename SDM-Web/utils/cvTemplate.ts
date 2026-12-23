@@ -2,7 +2,7 @@
 // constructor". Produces a print-ready A4 CV whose layout, accent colour, font,
 // and feature toggles come from a CvDesignConfig.
 import qrcode from 'qrcode-generator';
-import { formatDate, allPhones } from './helpers';
+import { formatDate, allPhones, rateLabelKey } from './helpers';
 import { t } from './i18n';
 import { VESSEL_TYPES } from '../components/VesselTypeInput';
 import { buildSeaServiceSection } from './cvSeaService';
@@ -336,7 +336,7 @@ const buildBlocks = (state: any, isPremium: boolean, cfg: CvDesignConfig) => {
     <div class="pref-box">
       <div class="pref-title">${t('personal.sections.careerPreferences')}</div>
       <div class="info-row"><span class="info-label">${t('seaService.form.vesselType')}:</span><span>${vesselTypeLine}</span></div>
-      <div class="info-row"><span class="info-label">${t('personal.fields.minDayRate')}:</span><span>${dayRateLine}</span></div>
+      <div class="info-row"><span class="info-label">${t(rateLabelKey(personal))}:</span><span>${dayRateLine}</span></div>
       <div class="info-row"><span class="info-label">${t('personal.fields.availabilityDate')}:</span><span>${personal.availabilityDate ? formatDate(personal.availabilityDate) : '-'}</span></div>
     </div>`;
 
@@ -646,7 +646,7 @@ const panelsLayout = (state: any, b: any, isPremium: boolean, cfg: CvDesignConfi
   const career = isHidden('career') ? '' : panel(t('personal.sections.careerPreferences'), rows([
     [t('personal.fields.appliedPosition'), esc(b.positionLine)],
     [t('personal.fields.vesselType'), esc(b.vesselTypeLine)],
-    [t('personal.fields.minDayRate'), esc(String(b.dayRateLine).trim())],
+    [t(rateLabelKey(b.personal)), esc(String(b.dayRateLine).trim())],
     [t('personal.fields.availabilityDate'), p.availabilityDate ? formatDate(p.availabilityDate) : ''],
   ]));
 

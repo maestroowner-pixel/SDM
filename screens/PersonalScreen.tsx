@@ -19,7 +19,7 @@ import { FormInput } from '../components/FormInput';
 import { FormSelect } from '../components/FormSelect';
 import { Button } from '../components/Button';
 import  SimpleDatePicker from '../components/SimpleDatePicker';
-import { vesselTypes, positions } from '../utils/helpers';
+import { vesselTypes, positions, rateLabelKey } from '../utils/helpers';
 import { playSuccessSound } from '../utils/sound';
 import { t } from '../utils/i18n';
 import { useTablet } from '../hooks/useTablet'; // ← ДОБАВЛЕНО
@@ -173,7 +173,7 @@ export const PersonalScreen: React.FC = () => {
                 <Section title={t('personal.sections.careerPreferences')}>
                   <InfoRow label={t('personal.fields.appliedPosition')} value={state.personal.appliedPosition === 'Other' && state.personal.customPosition ? state.personal.customPosition : state.personal.appliedPosition} />
                   <InfoRow label={t('seaService.form.vesselType')} value={state.personal.vesselType === 'Other' && state.personal.customVesselType ? state.personal.customVesselType : state.personal.vesselType} />
-                  <InfoRow label={t('personal.fields.minDayRate')} value={state.personal.minDayRate ? `${state.personal.minDayRate} ${state.personal.minDayRateCurrency || '€'} ${state.personal.isRateNegotiable ? '(Negotiable)' : ''}`.trim() : '-'} />
+                  <InfoRow label={t(rateLabelKey(state.personal))} value={state.personal.minDayRate ? `${state.personal.minDayRate} ${state.personal.minDayRateCurrency || '€'} ${state.personal.isRateNegotiable ? '(Negotiable)' : ''}`.trim() : '-'} />
                 </Section>
               </View>
               <View style={styles.tabletCol}>
@@ -227,7 +227,7 @@ export const PersonalScreen: React.FC = () => {
             <Section title={t('personal.sections.careerPreferences')}>
               <InfoRow label={t('personal.fields.appliedPosition')} value={state.personal.appliedPosition === 'Other' && state.personal.customPosition ? state.personal.customPosition : state.personal.appliedPosition} />
               <InfoRow label={t('seaService.form.vesselType')} value={state.personal.vesselType === 'Other' && state.personal.customVesselType ? state.personal.customVesselType : state.personal.vesselType} />
-              <InfoRow label={t('personal.fields.minDayRate')} value={state.personal.minDayRate ? `${state.personal.minDayRate} ${state.personal.minDayRateCurrency || '€'} ${state.personal.isRateNegotiable ? '(Negotiable)' : ''}`.trim() : '-'} />
+              <InfoRow label={t(rateLabelKey(state.personal))} value={state.personal.minDayRate ? `${state.personal.minDayRate} ${state.personal.minDayRateCurrency || '€'} ${state.personal.isRateNegotiable ? '(Negotiable)' : ''}`.trim() : '-'} />
             </Section>
 
             <Button title={t('personal.editButton')} onPress={openEditModal} style={{ margin: 16 }} />
@@ -293,11 +293,11 @@ export const PersonalScreen: React.FC = () => {
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <View style={{ flex: 2, marginRight: 8 }}>
             <FormInput
-              label={t('personal.fields.minDayRate')}
+              label={t(rateLabelKey(form))}
               value={form.minDayRate}
-              onChangeText={(v) => setForm({ ...form, minDayRate: v.replace(/[^0-9]/g, '').substring(0, 4) })}
+              onChangeText={(v) => setForm({ ...form, minDayRate: v.replace(/[^0-9]/g, '').substring(0, 6) })}
               keyboardType="numeric"
-              maxLength={4}
+              maxLength={6}
             />
           </View>
           <View style={{ flex: 1 }}>
@@ -309,6 +309,17 @@ export const PersonalScreen: React.FC = () => {
             />
           </View>
         </View>
+
+        {/* Merchant fleet pays by the month, offshore by the day. */}
+        <FormSelect
+          label={t('personal.fields.ratePeriod')}
+          value={form.rateUnit === 'month' ? 'month' : 'day'}
+          options={[
+            { label: t('personal.fields.perDay'), value: 'day' },
+            { label: t('personal.fields.perMonth'), value: 'month' },
+          ]}
+          onChange={(v) => setForm({ ...form, rateUnit: v === 'month' ? 'month' : 'day' })}
+        />
 
         <TouchableOpacity 
           style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 15 }}

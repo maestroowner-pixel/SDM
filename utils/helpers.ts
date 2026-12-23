@@ -249,3 +249,8 @@ export const formatDateForFilename = (date: Date): string => {
 // Main phone plus the optional extra mobiles, filled ones only, in order.
 export const allPhones = (p: { phone?: string; mobilePhone2?: string; mobilePhone3?: string } | null | undefined): string[] =>
   [p?.phone, p?.mobilePhone2, p?.mobilePhone3].map((v) => String(v || '').trim()).filter(Boolean);
+
+// Desired pay is stored in minDayRate whatever the period (the field predates
+// monthly salaries); rateUnit says which. Missing means per day, as before.
+export const rateLabelKey = (p: any): string =>
+  p?.rateUnit === 'month' ? 'personal.fields.minMonthRate' : 'personal.fields.minDayRate';

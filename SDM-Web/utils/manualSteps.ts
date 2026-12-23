@@ -119,11 +119,11 @@ export const MANUAL_STEPS: StepGroup[] = [
             ],
           },
           {
-            t: 'Set the position, day rate and availability',
+            t: 'Set the position, expected pay and availability',
             steps: [
               '**Edit Personal Information**',
               '**Applied Position** — pick it, or **Other** and type your own',
-              'Type the minimum day rate, pick the currency, tick negotiable if it is',
+              'Type the minimum pay, pick the currency and whether it is per day or per month, tick negotiable if it is',
               'Set the date you are available from → **Save Changes**',
             ],
           },

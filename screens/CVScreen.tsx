@@ -7,7 +7,7 @@ import * as Sharing from 'expo-sharing';
 import * as FileSystem from 'expo-file-system/legacy';
 import { useData, SeaService } from '../contexts/DataContext';
 import { Button } from '../components/Button';
-import { formatDate, formatDateForFilename, allPhones } from '../utils/helpers';
+import { formatDate, formatDateForFilename, allPhones, rateLabelKey } from '../utils/helpers';
 import { VESSEL_TYPES } from '../components/VesselTypeInput';
 import { Ionicons } from '@expo/vector-icons';
 import { playSuccessSound } from '../utils/sound';
@@ -298,7 +298,7 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
     <div style="margin-top:12px;padding-top:8px;border-top:1px solid #eee;">
       <p style="color:#1976d2;font-weight:bold;font-size:12px;margin-bottom:5px;">${t('personal.sections.careerPreferences')}</p>
       <div class="info-row" style="margin-bottom:4px;"><span class="info-label">${t('seaService.form.vesselType')}:</span><span>${vesselTypeLine}</span></div>
-      <div class="info-row" style="margin-bottom:4px;"><span class="info-label">${t('personal.fields.minDayRate')}:</span><span>${dayRateLine}</span></div>
+      <div class="info-row" style="margin-bottom:4px;"><span class="info-label">${t(rateLabelKey(personal))}:</span><span>${dayRateLine}</span></div>
       <div class="info-row" style="margin-bottom:4px;"><span class="info-label">${t('personal.fields.availabilityDate')}:</span><span>${personal.availabilityDate ? formatDate(personal.availabilityDate) : '-'}</span></div>
     </div>
   </div>
@@ -367,7 +367,7 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
     <div class="pref-box" style="margin-bottom:16px;">
       <div class="pref-title">${t('personal.sections.careerPreferences')}</div>
       <div class="info-row"><span class="info-label">${t('seaService.form.vesselType')}:</span><span class="info-val">${vesselTypeLine}</span></div>
-      <div class="info-row"><span class="info-label">${t('personal.fields.minDayRate')}:</span><span class="info-val">${dayRateLine}</span></div>
+      <div class="info-row"><span class="info-label">${t(rateLabelKey(personal))}:</span><span class="info-val">${dayRateLine}</span></div>
       <div class="info-row"><span class="info-label">${t('personal.fields.availabilityDate')}:</span><span class="info-val">${personal.availabilityDate ? formatDate(personal.availabilityDate) : '-'}</span></div>
     </div>
     <div class="section">
@@ -536,7 +536,7 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
         <div class="pref-box">
           <div class="pref-title">${t('personal.sections.careerPreferences')}</div>
           <div class="info-row"><span class="info-label">${t('seaService.form.vesselType')}:</span><span>${vesselTypeLine}</span></div>
-          <div class="info-row"><span class="info-label">${t('personal.fields.minDayRate')}:</span><span>${dayRateLine}</span></div>
+          <div class="info-row"><span class="info-label">${t(rateLabelKey(personal))}:</span><span>${dayRateLine}</span></div>
           <div class="info-row"><span class="info-label">${t('personal.fields.availabilityDate')}:</span><span>${personal.availabilityDate ? formatDate(personal.availabilityDate) : '-'}</span></div>
         </div>
 
@@ -597,7 +597,7 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
 
   <div class="pref-grid">
     <div class="pref-item"><div class="pref-key">${t('seaService.form.vesselType')}</div><div class="pref-val">${vesselTypeLine}</div></div>
-    <div class="pref-item"><div class="pref-key">${t('personal.fields.minDayRate')}</div><div class="pref-val">${dayRateLine}</div></div>
+    <div class="pref-item"><div class="pref-key">${t(rateLabelKey(personal))}</div><div class="pref-val">${dayRateLine}</div></div>
     <div class="pref-item"><div class="pref-key">${t('personal.fields.availabilityDate')}</div><div class="pref-val">${personal.availabilityDate ? formatDate(personal.availabilityDate) : '-'}</div></div>
   </div>
 
