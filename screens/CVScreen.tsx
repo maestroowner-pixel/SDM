@@ -17,6 +17,7 @@ import { useTablet } from '../hooks/useTablet'; // ← ДОБАВЛЕНО
 import qrcode from 'qrcode-generator';
 import { buildPanelsCvHtml, PANELS_ACCENT } from '../utils/cvPanels';
 import { buildSeaServiceSection } from '../utils/cvSeaService';
+import { buildCompactCvHtml } from '../utils/cvCompact';
 
 const GHOST_ROSE_IMAGE = require('../assets/images/ghost-rose.png');
 
@@ -105,13 +106,14 @@ const CV_DESIGNS = [
   { id: 3, name: 'Minimal',   accent: '#00796b', bg: '#e0f2f1' },
   { id: 4, name: 'Offshore',  accent: '#e23a2e', bg: '#ececee' },
   { id: 5, name: 'Panels',    accent: PANELS_ACCENT, bg: '#e8eaf6' },
+  { id: 6, name: 'Compact',   accent: '#1f3a5f', bg: '#eceff3' },
 ] as const;
 
 export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableSwipe }) => {
   const { state, updatePersonal } = useData();
   const { isPremium } = useSubscription();
   const [loading, setLoading] = useState(false);
-  const [cvDesign, setCvDesign] = useState<1|2|3|4|5>(1);
+  const [cvDesign, setCvDesign] = useState<1|2|3|4|5|6>(1);
   const isDark = state.theme === 'dark';
   const isTablet = useTablet();
 
@@ -123,7 +125,7 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
     }
   }, [state.personal.lastCVGeneratedDate]);
 
-  const generateHTML = (design: 1|2|3|4|5 = 1) => {
+  const generateHTML = (design: 1|2|3|4|5|6 = 1) => {
     const { personal, biometrics, seaService, documents, nextOfKin, notes, includeNotesInCV, education } = state;
     // Main phone plus the extra mobiles, e.g. «+380 50 111 22 33, +44 7700 900123».
     const phones = allPhones(personal).join(', ');
@@ -237,6 +239,13 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
 
     // ── Контактный vCard-QR (отсканировать → сохранить контакт в телефон) ──────
     const contactQrUrl = makeQrDataUrl(buildVCard(personal, positionLine));
+
+    // ── Design 6: Compact (2–3 pages for a first application) ────────────────
+    if (design === 6) return buildCompactCvHtml({
+      personal, education, isPremium, fullName, positionLine, vesselTypeLine,
+      rateLabel: t(rateLabelKey(personal)), dayRateLine, phones,
+      sortedSeaService, sortedDocuments, showSummary: !personal.cvHideSeaSummary,
+    });
 
     // ── Design 5: Panels (every field, own builder) ──────────────────────────
     if (design === 5) return buildPanelsCvHtml({

@@ -27,13 +27,13 @@ export interface SeaSectionOptions {
 }
 
 // User text lands in the page as HTML.
-const esc = (v: any): string => String(v ?? '')
+export const esc = (v: any): string => String(v ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const str = (v: any): string => String(v ?? '').trim();
 
 // Bare numbers get the customary unit; anything else is kept as typed.
-const withUnit = (raw: any, unit: string): string => {
+export const withUnit = (raw: any, unit: string): string => {
   const v = str(raw);
   if (!v) return '';
   return /^[\d\s.,]+$/.test(v) ? `${v} ${unit}` : v;
@@ -46,10 +46,10 @@ const rgba = (hex: string, alpha: number): string => {
   return `rgba(${n(0)}, ${n(2)}, ${n(4)}, ${alpha})`;
 };
 
-const vesselTypeOf = (s: any): string => s.vesselType === 'Other'
+export const vesselTypeOf = (s: any): string => s.vesselType === 'Other'
   ? str(s.customVesselType)
   : (s.vesselType ? (VESSEL_TYPES.find(v => v.value === s.vesselType)?.label || s.vesselType) : '');
-const positionOf = (s: any): string => str(s.position === 'Other' ? s.customPosition : s.position);
+export const positionOf = (s: any): string => str(s.position === 'Other' ? s.customPosition : s.position);
 
 // Calendar months plus leftover days, as on the sea service screen.
 const monthsAndDays = (signOn: string, signOff: string) => {
@@ -70,7 +70,7 @@ const addSpan = (a: { months: number; days: number }, b: { months: number; days:
   return { months: a.months + b.months + Math.floor(days / 30), days: days % 30 };
 };
 
-const shortSpan = ({ months, days }: { months: number; days: number }): string => {
+export const shortSpan = ({ months, days }: { months: number; days: number }): string => {
   const y = Math.floor(months / 12);
   const m = months % 12;
   return [
@@ -78,6 +78,40 @@ const shortSpan = ({ months, days }: { months: number; days: number }): string =
     m ? `${m} ${t('cv.table.mShort')}` : '',
     days ? `${days} ${t('cv.table.dShort')}` : '',
   ].filter(Boolean).join(' ');
+};
+
+type Span = { months: number; days: number };
+
+// Sea time of one contract; still on board (no sign-off) counts up to today.
+export const contractSpan = (s: any): Span =>
+  monthsAndDays(s.signOn, s.signOff || new Date().toISOString().slice(0, 10));
+
+// When a contract ended; one still on board counts as today.
+const lastDay = (s: any): number => {
+  const off = s.signOff ? new Date(s.signOff).getTime() : NaN;
+  if (!isNaN(off)) return off;
+  return s.signOn && !isNaN(new Date(s.signOn).getTime()) ? Date.now() : 0;
+};
+
+// Totals overall, by rank and by vessel type. Ranks and types come by their
+// latest contract, newest first, so they read as the career path.
+export const seaSummary = (records: any[]) => {
+  const zero: Span = { months: 0, days: 0 };
+  const spans = records.map(s => ({ s, span: contractSpan(s) }));
+  const total = spans.reduce((acc, r) => addSpan(acc, r.span), zero);
+  const group = (key: (s: any) => string) => {
+    const map = new Map<string, { span: Span; last: number }>();
+    spans.forEach(({ s, span }) => {
+      const k = key(s);
+      if (!k || (!span.months && !span.days)) return;
+      const prev = map.get(k);
+      map.set(k, { span: addSpan(prev?.span || zero, span), last: Math.max(prev?.last || 0, lastDay(s)) });
+    });
+    return [...map.entries()]
+      .sort((a, b) => b[1].last - a[1].last)
+      .map(([label, v]) => ({ label, text: shortSpan(v.span) }));
+  };
+  return { total: shortSpan(total), byRank: group(positionOf), byType: group(vesselTypeOf) };
 };
 
 const machinery = (s: any): string => {
@@ -95,10 +129,8 @@ export const buildSeaServiceSection = (records: any[], opts: SeaSectionOptions):
   const { accent, zebra = false, compact = false } = opts;
   const has = opts.hasColumn || (() => true);
 
-  // Still on board (no sign-off): sea time counts up to today.
-  const today = new Date().toISOString().slice(0, 10);
   const rows = records.map((s: any) => {
-    const span = monthsAndDays(s.signOn, s.signOff || today);
+    const span = contractSpan(s);
     const grt = str(s.grossTonnage);
     return {
       s,
@@ -130,34 +162,13 @@ export const buildSeaServiceSection = (records: any[], opts: SeaSectionOptions):
   });
 
   // ── Totals: overall, by rank, by vessel type ───────────────────────────────
-  const zero = { months: 0, days: 0 };
-  const total = rows.reduce((acc, r) => addSpan(acc, r.span), zero);
-  // When a contract ended; one still on board (no sign-off) counts as today.
-  const lastDay = (s: any): number => {
-    const off = s.signOff ? new Date(s.signOff).getTime() : NaN;
-    if (!isNaN(off)) return off;
-    return s.signOn && !isNaN(new Date(s.signOn).getTime()) ? Date.now() : 0;
-  };
-  const tally = (key: (r: typeof rows[number]) => string) => {
-    const map = new Map<string, { span: { months: number; days: number }; last: number }>();
-    rows.forEach(r => {
-      const k = key(r);
-      if (!k || (!r.span.months && !r.span.days)) return;
-      const prev = map.get(k);
-      map.set(k, {
-        span: addSpan(prev?.span || zero, r.span),
-        last: Math.max(prev?.last || 0, lastDay(r.s)),
-      });
-    });
-    return [...map.entries()]
-      .sort((a, b) => b[1].last - a[1].last)
-      .map(([k, v]) => `<span class="ss-chip">${esc(k)} <b>${esc(shortSpan(v.span))}</b></span>`)
-      .join('');
-  };
+  const sum = seaSummary(records);
+  const chips = (list: { label: string; text: string }[]) => list
+    .map(c => `<span class="ss-chip">${esc(c.label)} <b>${esc(c.text)}</b></span>`).join('');
   const showSummary = has('summary');
-  const byRank = showSummary ? tally(r => r.position) : '';
-  const byType = showSummary && has('vesselType') ? tally(r => r.type) : '';
-  const totalText = shortSpan(total);
+  const byRank = showSummary ? chips(sum.byRank) : '';
+  const byType = showSummary && has('vesselType') ? chips(sum.byType) : '';
+  const totalText = sum.total;
   const summary = !showSummary ? '' : `
     <div class="ss-sum">
       <div class="ss-total">${totalText ? `<span class="ss-k">${esc(t('seaService.totalTime'))}</span> <b>${esc(totalText)}</b> · ` : ''}${rows.length} ${esc(t('cv.table.contracts'))}</div>

@@ -3,11 +3,12 @@
 // and feature toggles come from a CvDesignConfig.
 import qrcode from 'qrcode-generator';
 import { formatDate, allPhones, rateLabelKey } from './helpers';
+import { buildCompactCvHtml } from './cvCompact';
 import { t } from './i18n';
 import { VESSEL_TYPES } from '../components/VesselTypeInput';
 import { buildSeaServiceSection } from './cvSeaService';
 
-export type CvLayout = 'classic' | 'minimal' | 'executive' | 'banner' | 'sidebar' | 'panels';
+export type CvLayout = 'classic' | 'minimal' | 'executive' | 'banner' | 'sidebar' | 'panels' | 'compact';
 
 // Sections the user can show, hide and (where the layout allows) reorder.
 export type CvSectionId =
@@ -49,6 +50,7 @@ export const CV_LAYOUTS: { id: CvLayout; name: string }[] = [
   { id: 'banner',    name: 'Banner' },
   { id: 'sidebar',   name: 'Sidebar' },
   { id: 'panels',    name: 'Panels' },
+  { id: 'compact',   name: 'Compact' },
 ];
 
 export const ACCENT_PRESETS: { name: string; color: string }[] = [
@@ -870,5 +872,14 @@ export const buildCvHtml = (state: any, isPremium: boolean, cfg: CvDesignConfig)
   const b = buildBlocks(state, isPremium, cfg);
   if (cfg.layout === 'sidebar') return sidebarLayout(b, cfg);
   if (cfg.layout === 'panels') return panelsLayout(state, b, isPremium, cfg);
+  if (cfg.layout === 'compact') return buildCompactCvHtml({
+    personal: b.personal, education: cfg.hiddenSections.includes('education') ? null : state.education,
+    isPremium, fullName: b.fullName, positionLine: b.positionLine, vesselTypeLine: b.vesselTypeLine,
+    rateLabel: t(rateLabelKey(b.personal)), dayRateLine: b.dayRateLine, phones: b.phones,
+    sortedSeaService: b.sortedSeaService, sortedDocuments: b.sortedDocuments,
+    accent: cfg.accent, font: fontStack(cfg.font), showPhoto: cfg.showPhoto,
+    showSummary: !cfg.hiddenColumns.includes('summary'),
+    hasColumn: (id: string) => !cfg.hiddenColumns.includes(id as CvColumnId),
+  });
   return singleColumn(b, cfg);
 };
