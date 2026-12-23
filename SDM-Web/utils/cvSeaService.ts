@@ -12,7 +12,7 @@ import { t } from './i18n';
 import { VESSEL_TYPES } from '../components/VesselTypeInput';
 
 export type SeaColumn =
-  | 'vesselType' | 'teu' | 'machinery' | 'area'
+  | 'vesselType' | 'teu' | 'dwt' | 'machinery' | 'area'
   | 'flag' | 'grossTonnage' | 'company' | 'dp' | 'crane' | 'comments'
   // Not a table column: the totals block above the contracts.
   | 'summary';
@@ -109,6 +109,7 @@ export const buildSeaServiceSection = (records: any[], opts: SeaSectionOptions):
       facts: [
         has('flag') ? str(s.flag) : '',
         has('grossTonnage') && grt ? `${t('seaService.form.grt')} ${grt}` : '',
+        has('dwt') && str(s.dwt) ? `${t('seaService.form.dwt')} ${str(s.dwt)}` : '',
         has('teu') ? withUnit(s.teu, 'TEU') : '',
       ].filter(Boolean),
       company: has('company') ? str(s.company) : '',

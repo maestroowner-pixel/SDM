@@ -63,6 +63,7 @@ export interface SeaService {
   sailingArea?: string;
   reeferPower?: string;
   teu?: string;
+  dwt?: string;
   // Crane operators: make/model, type (knuckle boom, AHC…) and SWL.
   craneMake?: string;
   craneType?: string;

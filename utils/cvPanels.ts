@@ -163,6 +163,7 @@ export const buildPanelsCvHtml = (c: PanelsCvContext): string => {
     const facts = rows([
       [t('seaService.form.flag'), esc(s.flag)],
       [t('seaService.form.grt'), esc(s.grossTonnage)],
+      [t('seaService.form.dwt'), esc(s.dwt)],
       [t('cv.table.teu'), esc(s.teu)],
       [t('seaService.form.engineType'), esc(s.engineType)],
       [t('seaService.form.enginePower'), withUnit(esc(s.enginePower), 'kW')],

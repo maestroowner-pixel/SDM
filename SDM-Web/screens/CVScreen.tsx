@@ -45,6 +45,7 @@ const COLUMN_LABELS: { group: CvSectionId; items: [CvColumnId, string][] }[] = [
     ['vesselType', 'seaService.form.vesselType'],
     ['flag', 'seaService.form.flag'],
     ['grossTonnage', 'seaService.form.grt'],
+    ['dwt', 'seaService.form.dwt'],
     ['teu', 'cv.table.teu'],
     ['machinery', 'cv.table.machinery'],
     ['dp', 'seaService.sections.dpSystem'],

@@ -71,7 +71,7 @@ export const buildSampleData = (): Partial<AppState> => {
         dpClass: 'DP2', dpSystem: 'Kongsberg K-Pos', comments: '', countForRevalidation: true,
       },
       {
-        id: 'sample-ss-3', vesselName: 'Ocean Harmony', vesselType: 'Bulk Carrier', flag: 'Panama', grossTonnage: '43500',
+        id: 'sample-ss-3', vesselName: 'Ocean Harmony', vesselType: 'Bulk Carrier', flag: 'Panama', grossTonnage: '43500', dwt: '82000',
         engineType: 'MAN B&W 6S50MC', enginePower: '9480 kW', sailingArea: 'Worldwide',
         position: 'Chief Officer', signOn: shift(0, -1, -3), signOff: shift(0, 4, -3), company: 'Sample Shipping Inc',
         dpClass: '', dpSystem: '', comments: 'Overlaps nothing; tests a non-DP record',

@@ -17,7 +17,7 @@ export type CvSectionId =
 // Optional table columns. Vessel, position, sign on/off and the document name
 // are the point of a CV, so they can't be hidden.
 export type CvColumnId =
-  | 'vesselType' | 'teu' | 'machinery' | 'area'
+  | 'vesselType' | 'teu' | 'dwt' | 'machinery' | 'area'
   | 'flag' | 'grossTonnage' | 'company' | 'dp' | 'crane' | 'comments' | 'summary'
   | 'docNumber' | 'docIssueDate' | 'docExpiryDate' | 'docIssuePlace' | 'docNotes';
 
@@ -718,6 +718,7 @@ const panelsLayout = (state: any, b: any, isPremium: boolean, cfg: CvDesignConfi
     const facts = rows([
       ...(hasColumn('flag') ? [[t('seaService.form.flag'), esc(s.flag)]] : []),
       ...(hasColumn('grossTonnage') ? [[t('seaService.form.grt'), esc(s.grossTonnage)]] : []),
+      ...(hasColumn('dwt') ? [[t('seaService.form.dwt'), esc(s.dwt)]] : []),
       ...(hasColumn('teu') ? [[t('cv.table.teu'), esc(s.teu)]] : []),
       ...(hasColumn('machinery') ? [
         [t('seaService.form.engineType'), esc(s.engineType)],

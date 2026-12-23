@@ -135,14 +135,14 @@ export const SeaServiceScreen: React.FC = () => {
 
   const [formData, setFormData] = useState({
     vesselName: '', vesselType: '', customVesselType: '', flag: '', grossTonnage: '',
-    engineType: '', enginePower: '', propulsionType: '', sailingArea: '', reeferPower: '', teu: '', craneMake: '', craneType: '', craneSwl: '', position: '', customPosition: '', signOn: '',
+    engineType: '', enginePower: '', propulsionType: '', sailingArea: '', reeferPower: '', teu: '', dwt: '', craneMake: '', craneType: '', craneSwl: '', position: '', customPosition: '', signOn: '',
     signOff: '', company: '', dpClass: '', dpSystem: '', comments: '',
   });
 
   const resetForm = () => {
     setFormData({
       vesselName: '', vesselType: '', customVesselType: '', flag: '', grossTonnage: '',
-      engineType: '', enginePower: '', propulsionType: '', sailingArea: '', reeferPower: '', teu: '', craneMake: '', craneType: '', craneSwl: '', position: '', customPosition: '', signOn: '',
+      engineType: '', enginePower: '', propulsionType: '', sailingArea: '', reeferPower: '', teu: '', dwt: '', craneMake: '', craneType: '', craneSwl: '', position: '', customPosition: '', signOn: '',
       signOff: '', company: '', dpClass: '', dpSystem: '', comments: '',
     });
     setEditingService(null);
@@ -168,6 +168,7 @@ export const SeaServiceScreen: React.FC = () => {
       sailingArea: service.sailingArea || '',
       reeferPower: service.reeferPower || '',
       teu: service.teu || '',
+      dwt: service.dwt || '',
       craneMake: service.craneMake || '',
       craneType: service.craneType || '',
       craneSwl: service.craneSwl || '',
@@ -226,6 +227,7 @@ export const SeaServiceScreen: React.FC = () => {
       sailingArea: formData.sailingArea || undefined,
       reeferPower: formData.reeferPower || undefined,
       teu: formData.teu || undefined,
+      dwt: formData.dwt || undefined,
       craneMake: formData.craneMake || undefined,
       craneType: formData.craneType || undefined,
       craneSwl: formData.craneSwl || undefined,
@@ -635,6 +637,15 @@ export const SeaServiceScreen: React.FC = () => {
                   style={[styles.input, isDark ? styles.inputDark : styles.inputLight, isDark ? styles.textLight : styles.textDark]}
                   value={formData.grossTonnage}
                   onChangeText={(v) => setFormData({ ...formData, grossTonnage: v })}
+                  keyboardType="numeric"
+                  placeholderTextColor={isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'}
+                />
+
+                <Text style={[styles.label, isDark ? styles.textLight : styles.textDark]}>{t('seaService.form.dwtPlaceholder')}</Text>
+                <TextInput
+                  style={[styles.input, isDark ? styles.inputDark : styles.inputLight, isDark ? styles.textLight : styles.textDark]}
+                  value={formData.dwt}
+                  onChangeText={(v) => setFormData({ ...formData, dwt: v })}
                   keyboardType="numeric"
                   placeholderTextColor={isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'}
                 />
