@@ -536,7 +536,17 @@
       "title": "Notifications",
       "subtitle": "Document expiry notifications",
       "enabled": "{{count}} notifications scheduled",
-      "disabled": "No notifications scheduled"
+      "disabled": "No notifications scheduled",
+      "leadTitle": "Remind me before expiry",
+      "lead": {
+        "m12": "12 months",
+        "m9": "9 months",
+        "m6": "6 months",
+        "m3": "3 months",
+        "m1": "1 month",
+        "w2": "2 weeks",
+        "w1": "1 week"
+      }
     },
     "unlimited": {
       "title": "💎 UNLIMITED",

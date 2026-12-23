@@ -536,7 +536,17 @@
       "title": "Powiadomienia",
       "subtitle": "Powiadomienia o wygaśnięciu",
       "enabled": "{{count}} zaplanowanych powiadomień",
-      "disabled": "Brak zaplanowanych powiadomień"
+      "disabled": "Brak zaplanowanych powiadomień",
+      "leadTitle": "Przypominaj przed wygaśnięciem",
+      "lead": {
+        "m12": "12 miesięcy",
+        "m9": "9 miesięcy",
+        "m6": "6 miesięcy",
+        "m3": "3 miesiące",
+        "m1": "1 miesiąc",
+        "w2": "2 tygodnie",
+        "w1": "1 tydzień"
+      }
     },
     "unlimited": {
       "title": "💎 UNLIMITED",

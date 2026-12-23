@@ -284,6 +284,7 @@ export const MANUAL_STEPS: StepGroup[] = [
             steps: [
               '**Settings** → **Notifications** → switch on **Document expiry notifications**',
               'Allow notifications when the phone asks',
+              'Under **Remind me before expiry** tap the periods you want — from 12 months to 1 week; several at once is fine',
             ],
           },
         ],

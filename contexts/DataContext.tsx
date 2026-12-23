@@ -327,7 +327,8 @@ export const DataProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const newDocs = [...state.documents, doc];
     edit(prev => ({ ...prev, documents: newDocs }));
     const service = await getNotificationService();
-    await service.scheduleNotificationsForDocument(doc);
+    // The whole list: rescheduling cancels everything first.
+    await service.scheduleNotificationsForAllDocuments(newDocs);
   };
   
   const updateDocument = async (doc: Document) => {

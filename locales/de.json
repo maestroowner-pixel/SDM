@@ -563,7 +563,17 @@
       "title": "Benachrichtigungen",
       "subtitle": "Benachrichtigungen über Dokumentenablauf",
       "enabled": "{{count}} Benachrichtigungen geplant",
-      "disabled": "Keine Benachrichtigungen geplant"
+      "disabled": "Keine Benachrichtigungen geplant",
+      "leadTitle": "Erinnern vor Ablauf",
+      "lead": {
+        "m12": "12 Monate",
+        "m9": "9 Monate",
+        "m6": "6 Monate",
+        "m3": "3 Monate",
+        "m1": "1 Monat",
+        "w2": "2 Wochen",
+        "w1": "1 Woche"
+      }
     },
     "appearance": {
       "title": "Erscheinungsbild",

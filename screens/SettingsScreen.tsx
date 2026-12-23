@@ -40,7 +40,7 @@ import { useTablet } from '../hooks/useTablet'; // ← ДОБАВЛЕНО
 import i18n from '../utils/i18n';
 import { playSuccessSound } from '../utils/sound';
 import Constants from 'expo-constants';
-import { NotificationService } from '../utils/NotificationService';
+import { NotificationService, EXPIRY_LEAD_OPTIONS, DEFAULT_LEAD_DAYS } from '../utils/NotificationService';
 import Purchases from 'react-native-purchases';
 
 const GHOST_STARFISH_BG = require('../assets/images/ghost-starfish.png');
@@ -106,6 +106,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onOpenPaywall })
   const [showManual, setShowManual] = useState(false);
   const [notificationsEnabled, setNotificationsEnabled] = useState(false);
   const [scheduledCount, setScheduledCount] = useState(0);
+  const [leadDays, setLeadDays] = useState<number[]>(DEFAULT_LEAD_DAYS);
   const [monthlyPrice, setMonthlyPrice] = useState<string>('');
   const [lifetimePrice, setLifetimePrice] = useState<string>('');
   const isDark = state.theme === 'dark';
@@ -116,6 +117,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onOpenPaywall })
 
   useEffect(() => {
     checkNotificationStatus();
+    NotificationService.getLeadDays().then(setLeadDays);
     loadSubscriptionPrices();
     
     // Запуск анимации мерцания
@@ -164,7 +166,8 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onOpenPaywall })
     try {
       const scheduled = await NotificationService.getScheduledNotifications();
       setScheduledCount(scheduled.length);
-      setNotificationsEnabled(scheduled.length > 0);
+      const setting = await NotificationService.getEnabledSetting();
+      setNotificationsEnabled(setting ?? scheduled.length > 0);
     } catch (error) {
       console.error('Failed to check notifications:', error);
     }
@@ -204,12 +207,27 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onOpenPaywall })
     }
   };
 
+  // At least one lead stays on: with none, «on» would schedule nothing.
+  const toggleLead = async (days: number) => {
+    const next = leadDays.includes(days) ? leadDays.filter(d => d !== days) : [...leadDays, days];
+    if (!next.length) return;
+    next.sort((a, b) => b - a);
+    setLeadDays(next);
+    await NotificationService.setLeadDays(next);
+    if (notificationsEnabled) {
+      await NotificationService.scheduleNotificationsForAllDocuments(state.documents);
+      const scheduled = await NotificationService.getScheduledNotifications();
+      setScheduledCount(scheduled.length);
+    }
+  };
+
   const handleToggleNotifications = async (value: boolean) => {
     try {
       if (value) {
         const granted = await NotificationService.requestPermissions();
         
         if (granted) {
+          await NotificationService.setEnabledSetting(true);
           await NotificationService.scheduleNotificationsForAllDocuments(state.documents);
           const scheduled = await NotificationService.getScheduledNotifications();
           setScheduledCount(scheduled.length);
@@ -229,6 +247,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onOpenPaywall })
           setNotificationsEnabled(false);
         }
       } else {
+        await NotificationService.setEnabledSetting(false);
         await NotificationService.cancelAllNotifications();
         setNotificationsEnabled(false);
         setScheduledCount(0);
@@ -687,6 +706,29 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onOpenPaywall })
                   />
                 }
               />
+              {notificationsEnabled && (
+                <View style={styles.leadBox}>
+                  <Text style={[styles.leadTitle, isDark ? styles.textLight : styles.textDark]}>
+                    {t('settings.notifications.leadTitle')}
+                  </Text>
+                  <View style={styles.leadRow}>
+                    {EXPIRY_LEAD_OPTIONS.map(o => {
+                      const on = leadDays.includes(o.days);
+                      return (
+                        <TouchableOpacity
+                          key={o.days}
+                          onPress={() => toggleLead(o.days)}
+                          style={[styles.leadChip, on ? styles.leadChipOn : (isDark ? styles.leadChipOffDark : styles.leadChipOffLight)]}
+                        >
+                          <Text style={[styles.leadChipText, on ? styles.leadChipTextOn : (isDark ? styles.textLight : styles.textDark)]}>
+                            {t(`settings.notifications.lead.${o.key}`)}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                </View>
+              )}
             </View>
 
             {/* ACCOUNT & SYNC (optional — app works fully without signing in) */}
@@ -1009,6 +1051,15 @@ const styles = StyleSheet.create({
   scrollViewContentTablet: { alignItems: 'center' },
   centeredContent: { width: '100%', maxWidth: 640 },
   // ↑ КОНЕЦ НОВЫХ СТИЛЕЙ
+  leadBox: { paddingHorizontal: 16, paddingBottom: 14 },
+  leadTitle: { fontSize: 13, fontWeight: '600', marginBottom: 8, opacity: 0.8 },
+  leadRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  leadChip: { paddingVertical: 6, paddingHorizontal: 12, borderRadius: 16, borderWidth: 1 },
+  leadChipOn: { backgroundColor: '#1976d2', borderColor: '#1976d2' },
+  leadChipOffDark: { borderColor: 'rgba(255,255,255,0.3)' },
+  leadChipOffLight: { borderColor: 'rgba(0,0,0,0.25)' },
+  leadChipText: { fontSize: 13 },
+  leadChipTextOn: { color: '#fff', fontWeight: '600' },
   section: { 
     borderRadius: 16, 
     marginBottom: 16, 

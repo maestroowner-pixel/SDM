@@ -547,7 +547,17 @@
       "title": "Notificaciones",
       "subtitle": "Notificaciones de vencimiento de documentos",
       "enabled": "{{count}} notificaciones programadas",
-      "disabled": "Sin notificaciones programadas"
+      "disabled": "Sin notificaciones programadas",
+      "leadTitle": "Recordar antes del vencimiento",
+      "lead": {
+        "m12": "12 meses",
+        "m9": "9 meses",
+        "m6": "6 meses",
+        "m3": "3 meses",
+        "m1": "1 mes",
+        "w2": "2 semanas",
+        "w1": "1 semana"
+      }
     },
     "dataManagement": {
       "title": "Gestión de Datos",

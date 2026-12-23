@@ -536,7 +536,17 @@
       "title": "Mga Notipikasyon",
       "subtitle": "Mga notipikasyon sa pagkapaso ng dokumento",
       "enabled": "{{count}} (na) notipikasyon ang naka-iskedyul",
-      "disabled": "Walang mga notipikasyong naka-iskedyul"
+      "disabled": "Walang mga notipikasyong naka-iskedyul",
+      "leadTitle": "Paalalahanan bago mag-expire",
+      "lead": {
+        "m12": "12 buwan",
+        "m9": "9 buwan",
+        "m6": "6 buwan",
+        "m3": "3 buwan",
+        "m1": "1 buwan",
+        "w2": "2 linggo",
+        "w1": "1 linggo"
+      }
     },
     "unlimited": {
       "title": "💎 UNLIMITED",

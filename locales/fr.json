@@ -539,7 +539,17 @@
       "title": "Notifications",
       "subtitle": "Notifications d'expiration de documents",
       "enabled": "{{count}} notifications programmées",
-      "disabled": "Aucune notification programmée"
+      "disabled": "Aucune notification programmée",
+      "leadTitle": "Rappeler avant l'expiration",
+      "lead": {
+        "m12": "12 mois",
+        "m9": "9 mois",
+        "m6": "6 mois",
+        "m3": "3 mois",
+        "m1": "1 mois",
+        "w2": "2 semaines",
+        "w1": "1 semaine"
+      }
     },
     "dataManagement": {
       "title": "Gestion des Données",
