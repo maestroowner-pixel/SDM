@@ -111,6 +111,8 @@ export interface PersonalInfo {
   nearestAirport: string;        
   availabilityDate: string;      
   lastCVGeneratedDate: string; 
+  // CV option: leave out the sea time totals by rank and vessel type.
+  cvHideSeaSummary?: boolean;
 }
 
 export interface Biometrics {

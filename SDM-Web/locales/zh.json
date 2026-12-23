@@ -322,6 +322,7 @@
   },
   "cv": {
     "title": "航海简历",
+    "seaSummary": "按职务和船型统计的海上资历",
     "subtitle": "使用您的所有信息创建专业的PDF简历",
     "trialNotice": "试用模式下，完整的文档信息和联系方式受限",
     "lastGenerated": "上次生成",

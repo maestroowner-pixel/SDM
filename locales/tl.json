@@ -388,6 +388,7 @@
   },
   "cv": {
     "title": "Maritime CV",
+    "seaSummary": "Sea time ayon sa ranggo at uri ng barko",
     "trialNotice": "Ang buong impormasyon ng dokumento at mga contact ay limitado sa trial mode",
     "lastGenerated": "Huling Nagawa",
     "generateButton": "Gumawa at I-share ang PDF",

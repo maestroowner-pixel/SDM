@@ -371,6 +371,7 @@
   },
   "cv": {
     "title": "CV Maritime",
+    "seaSummary": "Temps de mer par grade et type de navire",
     "trialNotice": "En mode d'essai, les informations complètes des documents et contacts sont restreintes",
     "lastGenerated": "Dernière Génération",
     "generateButton": "Générer et Partager le PDF",

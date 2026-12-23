@@ -2,7 +2,10 @@
 // manager reads first. Every filled field of a contract is printed: vessel facts
 // under the name, DP under the rank, duration under the dates, comments in a row
 // of their own. The section opens with sea time totals by rank and vessel type,
-// so even records with only name, rank and dates give a full picture.
+// so even records with only name, rank and dates give a full picture; a contract
+// with no sign-off is counted up to today. Ranks and
+// types are listed by their latest contract, newest first, so the rank chips
+// read as the career path (Master, C/O, 2/O…), not as a ranking by sea time.
 // Kept identical in the mobile app and SDM Web (utils/cvSeaService.ts in both).
 import { formatDate } from './helpers';
 import { t } from './i18n';
@@ -10,7 +13,9 @@ import { VESSEL_TYPES } from '../components/VesselTypeInput';
 
 export type SeaColumn =
   | 'vesselType' | 'teu' | 'machinery' | 'area'
-  | 'flag' | 'grossTonnage' | 'company' | 'dp' | 'crane' | 'comments';
+  | 'flag' | 'grossTonnage' | 'company' | 'dp' | 'crane' | 'comments'
+  // Not a table column: the totals block above the contracts.
+  | 'summary';
 
 export interface SeaSectionOptions {
   accent: string;
@@ -90,8 +95,10 @@ export const buildSeaServiceSection = (records: any[], opts: SeaSectionOptions):
   const { accent, zebra = false, compact = false } = opts;
   const has = opts.hasColumn || (() => true);
 
+  // Still on board (no sign-off): sea time counts up to today.
+  const today = new Date().toISOString().slice(0, 10);
   const rows = records.map((s: any) => {
-    const span = monthsAndDays(s.signOn, s.signOff);
+    const span = monthsAndDays(s.signOn, s.signOff || today);
     const grt = str(s.grossTonnage);
     return {
       s,
@@ -124,22 +131,33 @@ export const buildSeaServiceSection = (records: any[], opts: SeaSectionOptions):
   // ── Totals: overall, by rank, by vessel type ───────────────────────────────
   const zero = { months: 0, days: 0 };
   const total = rows.reduce((acc, r) => addSpan(acc, r.span), zero);
+  // When a contract ended; one still on board (no sign-off) counts as today.
+  const lastDay = (s: any): number => {
+    const off = s.signOff ? new Date(s.signOff).getTime() : NaN;
+    if (!isNaN(off)) return off;
+    return s.signOn && !isNaN(new Date(s.signOn).getTime()) ? Date.now() : 0;
+  };
   const tally = (key: (r: typeof rows[number]) => string) => {
-    const map = new Map<string, { months: number; days: number }>();
+    const map = new Map<string, { span: { months: number; days: number }; last: number }>();
     rows.forEach(r => {
       const k = key(r);
       if (!k || (!r.span.months && !r.span.days)) return;
-      map.set(k, addSpan(map.get(k) || zero, r.span));
+      const prev = map.get(k);
+      map.set(k, {
+        span: addSpan(prev?.span || zero, r.span),
+        last: Math.max(prev?.last || 0, lastDay(r.s)),
+      });
     });
     return [...map.entries()]
-      .sort((a, b) => (b[1].months * 30 + b[1].days) - (a[1].months * 30 + a[1].days))
-      .map(([k, v]) => `<span class="ss-chip">${esc(k)} <b>${esc(shortSpan(v))}</b></span>`)
+      .sort((a, b) => b[1].last - a[1].last)
+      .map(([k, v]) => `<span class="ss-chip">${esc(k)} <b>${esc(shortSpan(v.span))}</b></span>`)
       .join('');
   };
-  const byRank = tally(r => r.position);
-  const byType = has('vesselType') ? tally(r => r.type) : '';
+  const showSummary = has('summary');
+  const byRank = showSummary ? tally(r => r.position) : '';
+  const byType = showSummary && has('vesselType') ? tally(r => r.type) : '';
   const totalText = shortSpan(total);
-  const summary = `
+  const summary = !showSummary ? '' : `
     <div class="ss-sum">
       <div class="ss-total">${totalText ? `<span class="ss-k">${esc(t('seaService.totalTime'))}</span> <b>${esc(totalText)}</b> · ` : ''}${rows.length} ${esc(t('cv.table.contracts'))}</div>
       ${byRank ? `<div class="ss-row"><span class="ss-k">${esc(t('seaService.form.position'))}</span>${byRank}</div>` : ''}

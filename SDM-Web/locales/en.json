@@ -369,6 +369,7 @@
   },
   "cv": {
     "title": "Maritime CV",
+    "seaSummary": "Sea time by rank and vessel type",
     "trialNotice": "Full document info and contacts are restricted in trial mode",
     "lastGenerated": "Last Generated",
     "generateButton": "Generate & Share PDF",

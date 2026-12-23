@@ -388,6 +388,7 @@
   },
   "cv": {
     "title": "CV Morskie",
+    "seaSummary": "Staż wg stanowiska i typu statku",
     "trialNotice": "Pełne dane dokumentów i kontakty są ograniczone w trybie próbnym",
     "lastGenerated": "Ostatnio wygenerowano",
     "generateButton": "Generuj i udostępnij PDF",

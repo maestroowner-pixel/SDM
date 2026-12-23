@@ -41,6 +41,7 @@ const SECTION_LABELS: Record<CvSectionId, string> = {
 
 const COLUMN_LABELS: { group: CvSectionId; items: [CvColumnId, string][] }[] = [
   { group: 'seaService', items: [
+    ['summary', 'cv.seaSummary'],
     ['vesselType', 'seaService.form.vesselType'],
     ['flag', 'seaService.form.flag'],
     ['grossTonnage', 'seaService.form.grt'],

@@ -374,6 +374,7 @@
   },
   "cv": {
     "title": "Maritimer Lebenslauf",
+    "seaSummary": "Seezeit nach Rang und Schiffstyp",
     "trialNotice": "Im Testmodus sind vollständige Dokumenteninfos und Kontakte eingeschränkt",
     "lastGenerated": "Zuletzt Erstellt",
     "generateButton": "PDF Erstellen & Teilen",

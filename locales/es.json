@@ -373,6 +373,7 @@
   },
   "cv": {
     "title": "Generar CV",
+    "seaSummary": "Tiempo de mar por cargo y tipo de buque",
     "generateButton": "Generar y Compartir PDF",
     "generating": "Generando PDF...",
     "alerts": {

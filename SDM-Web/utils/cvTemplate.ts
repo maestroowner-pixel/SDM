@@ -18,7 +18,7 @@ export type CvSectionId =
 // are the point of a CV, so they can't be hidden.
 export type CvColumnId =
   | 'vesselType' | 'teu' | 'machinery' | 'area'
-  | 'flag' | 'grossTonnage' | 'company' | 'dp' | 'crane' | 'comments'
+  | 'flag' | 'grossTonnage' | 'company' | 'dp' | 'crane' | 'comments' | 'summary'
   | 'docNumber' | 'docIssueDate' | 'docExpiryDate' | 'docIssuePlace' | 'docNotes';
 
 // Fields only the panels layout prints; the document table has no room for them.

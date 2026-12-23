@@ -193,7 +193,11 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
     });
 
     // Table for full-width designs, one card per contract for the sidebar one.
-    const seaOpts = { accent: CV_DESIGNS.find(d => d.id === design)?.accent || '#1976d2', zebra: design === 2 };
+    const hideSeaSummary = !!state.personal.cvHideSeaSummary;
+    const seaOpts = {
+      accent: CV_DESIGNS.find(d => d.id === design)?.accent || '#1976d2', zebra: design === 2,
+      hasColumn: (id: string) => !(id === 'summary' && hideSeaSummary),
+    };
     const seaServiceHtml = buildSeaServiceSection(sortedSeaService, seaOpts);
     const voyageBlocksHtml = buildSeaServiceSection(sortedSeaService, { ...seaOpts, compact: true });
 
@@ -752,6 +756,16 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
                     </View>
                   </View>
 
+                  {state.seaService.length > 0 && (
+                    <TouchableOpacity
+                      style={styles.optionRow}
+                      onPress={() => updatePersonal({ ...state.personal, cvHideSeaSummary: !state.personal.cvHideSeaSummary })}
+                    >
+                      <Ionicons name={state.personal.cvHideSeaSummary ? 'square-outline' : 'checkbox'} size={22} color="#1976d2" />
+                      <Text style={[styles.optionText, isDark ? styles.textMuted : styles.textMutedLight]}>{t('cv.seaSummary')}</Text>
+                    </TouchableOpacity>
+                  )}
+
                   <Button
                     title={loading ? t('common.loading') : t('cv.generateButton')}
                     onPress={generatePDF}
@@ -804,6 +818,8 @@ const styles = StyleSheet.create({
   previewText: { fontSize: 14, marginLeft: 8 },
   designPicker: { width: '100%', marginTop: 20 },
   designPickerLabel: { fontSize: 13, fontWeight: '600', marginBottom: 10 },
+  optionRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start', gap: 8, marginTop: 16 },
+  optionText: { fontSize: 14 },
   designPickerRow: { flexDirection: 'row', gap: 10 },
   designCard: { flex: 1, borderRadius: 10, borderWidth: 1, borderColor: 'transparent', overflow: 'hidden', alignItems: 'center', paddingVertical: 10 },
   designCardStripe: { width: '100%', height: 4, marginBottom: 8 },
