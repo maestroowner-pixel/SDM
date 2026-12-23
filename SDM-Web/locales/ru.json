@@ -204,6 +204,9 @@
   "documents": {
     "title": "Документы",
     "searchPlaceholder": "Поиск документов...",
+    "expiringSoon": "Скоро истекают",
+    "expiringWithin": "В течение",
+    "monthsShort": "{{count}} мес.",
     "viewDocument": "Просмотреть документ",
     "editDocument": "Редактировать документ",
     "addDocument": "Добавить документ",

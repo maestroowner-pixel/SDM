@@ -204,6 +204,9 @@
   "documents": {
     "title": "दस्तावेज़",
     "searchPlaceholder": "दस्तावेज़ खोजें...",
+    "expiringSoon": "जल्द समाप्त",
+    "expiringWithin": "अवधि",
+    "monthsShort": "{{count}} माह",
     "viewDocument": "दस्तावेज़ देखें",
     "editDocument": "दस्तावेज़ संपादित करें",
     "addDocument": "दस्तावेज़ जोड़ें",

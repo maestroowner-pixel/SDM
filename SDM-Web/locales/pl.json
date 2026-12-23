@@ -204,6 +204,9 @@
   "documents": {
     "title": "Dokumenty",
     "searchPlaceholder": "Szukaj dokumentów...",
+    "expiringSoon": "Wkrótce wygasają",
+    "expiringWithin": "W ciągu",
+    "monthsShort": "{{count}} mies.",
     "viewDocument": "Zobacz dokument",
     "editDocument": "Edytuj dokument",
     "addDocument": "Dodaj dokument",

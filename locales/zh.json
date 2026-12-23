@@ -157,6 +157,9 @@
   "documents": {
     "title": "文件",
     "searchPlaceholder": "搜索文件...",
+    "expiringSoon": "即将到期",
+    "expiringWithin": "期限",
+    "monthsShort": "{{count}} 个月",
     "viewDocument": "查看文件",
     "noDocuments": "未找到文件",
     "addDocument": "添加文件",
@@ -544,8 +547,8 @@
     },
     "alerts": {
       "notificationsEnabled": "通知已启用",
-      "notificationsMessage": "通知已启用！\n\n已为90天内到期的文件安排{{count}}个通知。",
-      "noExpiringMessage": "通知已启用！\n\n没有90天内到期的文件，因此未安排通知。",
+      "notificationsMessage": "通知已启用！\n\n已安排 {{count}} 个到期提醒。",
+      "noExpiringMessage": "通知已启用！\n\n没有将来到期的文件，因此未安排提醒。",
       "permissionDenied": "权限被拒绝",
       "permissionMessage": "请在设备设置中启用通知。",
       "notificationsDisabled": "通知已禁用",

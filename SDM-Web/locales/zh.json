@@ -156,6 +156,9 @@
   "documents": {
     "title": "文件",
     "searchPlaceholder": "搜索文件...",
+    "expiringSoon": "即将到期",
+    "expiringWithin": "期限",
+    "monthsShort": "{{count}} 个月",
     "viewDocument": "查看文件",
     "noDocuments": "未找到文件",
     "addDocument": "添加文件",

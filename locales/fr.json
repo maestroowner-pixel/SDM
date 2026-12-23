@@ -185,6 +185,9 @@
   "documents": {
     "title": "Documents",
     "searchPlaceholder": "Rechercher des documents...",
+    "expiringSoon": "Expirent bientôt",
+    "expiringWithin": "Sous",
+    "monthsShort": "{{count}} mois",
     "noDocuments": "Aucun document trouvé",
     "addDocument": "Ajouter un Document",
     "editDocument": "Modifier le Document",
@@ -567,8 +570,8 @@
     },
     "alerts": {
       "notificationsEnabled": "Notifications Activées",
-      "notificationsMessage": "Notifications activées !\n\n{{count}} notifications programmées pour les documents expirant dans 90 jours.",
-      "noExpiringMessage": "Notifications activées !\n\nAucun document n'expire dans 90 jours, donc aucune notification n'a été programmée.",
+      "notificationsMessage": "Notifications activées !\n\nRappels d'expiration programmés : {{count}}.",
+      "noExpiringMessage": "Notifications activées !\n\nAucun document avec une date d'expiration à venir, donc aucun rappel n'a été programmé.",
       "permissionDenied": "Autorisation Refusée",
       "permissionMessage": "Veuillez activer les notifications dans les paramètres de votre appareil.",
       "notificationsDisabled": "Notifications Désactivées",

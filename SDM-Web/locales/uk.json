@@ -204,6 +204,9 @@
   "documents": {
     "title": "Документи",
     "searchPlaceholder": "Пошук документів...",
+    "expiringSoon": "Скоро спливають",
+    "expiringWithin": "Протягом",
+    "monthsShort": "{{count}} міс.",
     "viewDocument": "Переглянути документ",
     "editDocument": "Редагувати документ",
     "addDocument": "Додати документ",

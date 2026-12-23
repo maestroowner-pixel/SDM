@@ -204,6 +204,9 @@
   "documents": {
     "title": "Dokumenty",
     "searchPlaceholder": "Szukaj dokumentów...",
+    "expiringSoon": "Wkrótce wygasają",
+    "expiringWithin": "W ciągu",
+    "monthsShort": "{{count}} mies.",
     "viewDocument": "Zobacz dokument",
     "editDocument": "Edytuj dokument",
     "addDocument": "Dodaj dokument",
@@ -583,8 +586,8 @@
     },
     "alerts": {
       "notificationsEnabled": "Powiadomienia włączone",
-      "notificationsMessage": "Powiadomienia włączone!\n\nZaplanowano {{count}} powiadomień dla dokumentów wygasających w ciągu 90 dni.",
-      "noExpiringMessage": "Powiadomienia włączone!\n\nŻadne dokumenty nie wygasają w ciągu 90 dni, więc nie zaplanowano powiadomień.",
+      "notificationsMessage": "Powiadomienia włączone!\n\nZaplanowane przypomnienia o terminach: {{count}}.",
+      "noExpiringMessage": "Powiadomienia włączone!\n\nBrak dokumentów z przyszłą datą ważności, więc nie zaplanowano przypomnień.",
       "permissionDenied": "Odmowa dostępu",
       "permissionMessage": "Włącz powiadomienia w ustawieniach urządzenia.",
       "notificationsDisabled": "Powiadomienia wyłączone",

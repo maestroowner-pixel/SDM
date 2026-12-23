@@ -204,6 +204,9 @@
   "documents": {
     "title": "दस्तावेज़",
     "searchPlaceholder": "दस्तावेज़ खोजें...",
+    "expiringSoon": "जल्द समाप्त",
+    "expiringWithin": "अवधि",
+    "monthsShort": "{{count}} माह",
     "viewDocument": "दस्तावेज़ देखें",
     "editDocument": "दस्तावेज़ संपादित करें",
     "addDocument": "दस्तावेज़ जोड़ें",
@@ -583,8 +586,8 @@
     },
     "alerts": {
       "notificationsEnabled": "सूचनाएं सक्षम",
-      "notificationsMessage": "सूचनाएं सक्षम!\n\n90 दिनों के भीतर समाप्त होने वाले दस्तावेज़ों के लिए {{count}} सूचनाएं अनुसूचित की गई हैं।",
-      "noExpiringMessage": "सूचनाएं सक्षम!\n\n90 दिनों के भीतर कोई भी दस्तावेज़ समाप्त नहीं हो रहा है, इसलिए कोई सूचना अनुसूचित नहीं की गई है।",
+      "notificationsMessage": "सूचनाएं सक्षम!\n\n{{count}} समाप्ति अनुस्मारक अनुसूचित किए गए।",
+      "noExpiringMessage": "सूचनाएं सक्षम!\n\nआगे की समाप्ति तिथि वाला कोई दस्तावेज़ नहीं है, इसलिए कोई अनुस्मारक अनुसूचित नहीं किया गया।",
       "permissionDenied": "अनुमति अस्वीकृत",
       "permissionMessage": "कृपया अपने डिवाइस सेटिंग्स में सूचनाएं सक्षम करें।",
       "notificationsDisabled": "सूचनाएं अक्षम",

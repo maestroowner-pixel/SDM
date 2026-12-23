@@ -204,6 +204,9 @@
   "documents": {
     "title": "Documents",
     "searchPlaceholder": "Search documents...",
+    "expiringSoon": "Expiring Soon",
+    "expiringWithin": "Within",
+    "monthsShort": "{{count}} mo",
     "viewDocument": "View Document",
     "editDocument": "Edit Document",
     "addDocument": "Add Document",
@@ -583,8 +586,8 @@
     },
     "alerts": {
       "notificationsEnabled": "Notifications Enabled",
-      "notificationsMessage": "Notifications enabled!\n\n{{count}} notifications scheduled for documents expiring within 90 days.",
-      "noExpiringMessage": "Notifications enabled!\n\nNo documents expire within 90 days, so no notifications were scheduled.",
+      "notificationsMessage": "Notifications enabled!\n\n{{count}} expiry reminders scheduled.",
+      "noExpiringMessage": "Notifications enabled!\n\nNo documents with an expiry date ahead, so no reminders were scheduled.",
       "permissionDenied": "Permission Denied",
       "permissionMessage": "Please enable notifications in your device settings.",
       "notificationsDisabled": "Notifications Disabled",

@@ -204,6 +204,9 @@
   "documents": {
     "title": "Mga Dokumento",
     "searchPlaceholder": "Maghanap ng mga dokumento...",
+    "expiringSoon": "Malapit nang mag-expire",
+    "expiringWithin": "Sa loob ng",
+    "monthsShort": "{{count}} buwan",
     "viewDocument": "Tingnan ang Dokumento",
     "editDocument": "I-edit ang Dokumento",
     "addDocument": "Magdagdag ng Dokumento",
@@ -583,8 +586,8 @@
     },
     "alerts": {
       "notificationsEnabled": "Naka-enable ang mga Notipikasyon",
-      "notificationsMessage": "Naka-enable na ang mga notipikasyon!\n\n{{count}} (na) notipikasyon ang naka-iskedyul para sa mga dokumentong mapapaso sa loob ng 90 araw.",
-      "noExpiringMessage": "Naka-enable na ang mga notipikasyon!\n\nWalang mga dokumentong mapapaso sa loob ng 90 araw, kaya walang mga notipikasyong nai-iskedyul.",
+      "notificationsMessage": "Naka-enable na ang mga notipikasyon!\n\nNaka-iskedyul na paalala sa pag-expire: {{count}}.",
+      "noExpiringMessage": "Naka-enable na ang mga notipikasyon!\n\nWalang dokumentong may darating na petsa ng pag-expire, kaya walang paalalang nai-iskedyul.",
       "permissionDenied": "Tinanggihan ang Pahintulot",
       "permissionMessage": "Mangyaring i-enable ang mga notipikasyon sa settings ng iyong device.",
       "notificationsDisabled": "Naka-disable ang mga Notipikasyon",

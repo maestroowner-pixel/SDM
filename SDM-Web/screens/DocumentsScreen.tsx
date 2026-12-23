@@ -109,6 +109,10 @@ export const DocumentsScreen: React.FC<DocumentsScreenProps> = ({ onOpenPaywall 
   const [searchQuery, setSearchQuery] = useState('');
   const [sortMode, setSortMode] = useState<'type' | 'date'>('date');
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+  // «Expiring Soon»: documents running out within the chosen months (expired
+  // ones included), soonest first — to check papers against a contract ahead.
+  const [expiringOn, setExpiringOn] = useState(false);
+  const [expiringMonths, setExpiringMonths] = useState(6);
   const [attachedFiles, setAttachedFiles] = useState<AttachedFile[]>([]);
   const [documentAttachments, setDocumentAttachments] = useState<{ [key: string]: AttachedFile[] }>({});
   const isDark = state.theme === 'dark';
@@ -347,7 +351,16 @@ export const DocumentsScreen: React.FC<DocumentsScreenProps> = ({ onOpenPaywall 
     return '#4caf50';
   };
 
+  const expiresWithin = (doc: Document, months: number): boolean => {
+    if (doc.noExpiryDate || !doc.expiryDate) return false;
+    const limit = new Date();
+    limit.setMonth(limit.getMonth() + months);
+    return new Date(doc.expiryDate).getTime() <= limit.getTime();
+  };
+  const expiringCount = state.documents.filter(d => expiresWithin(d, expiringMonths)).length;
+
   const filteredDocs = state.documents.filter(doc => {
+    if (expiringOn && !expiresWithin(doc, expiringMonths)) return false;
     const query = searchQuery.toLowerCase();
     const matchesSearch =
       doc.name.toLowerCase().includes(query) ||
@@ -358,13 +371,13 @@ export const DocumentsScreen: React.FC<DocumentsScreenProps> = ({ onOpenPaywall 
   });
 
   const groupedDocs = filteredDocs.reduce((acc, doc) => {
-    const key = sortMode === 'type' ? doc.category : 'all';
+    const key = sortMode === 'type' && !expiringOn ? doc.category : 'all';
     if (!acc[key]) acc[key] = [];
     acc[key].push(doc);
     return acc;
   }, {} as Record<string, Document[]>);
 
-  if (sortMode === 'date') {
+  if (sortMode === 'date' || expiringOn) {
     groupedDocs.all?.sort((a, b) => {
       const daysA = getDaysUntilExpiry(a.expiryDate);
       const daysB = getDaysUntilExpiry(b.expiryDate);
@@ -386,18 +399,26 @@ export const DocumentsScreen: React.FC<DocumentsScreenProps> = ({ onOpenPaywall 
             contentContainerStyle={[styles.categoryFilterContent, isTablet && styles.categoryFilterContentTablet]}
           >
             <TouchableOpacity
-              style={[styles.categoryFilterChip, selectedCategory === null ? styles.categoryFilterChipActive : (isDark ? styles.categoryFilterChipDark : styles.categoryFilterChipLight)]}
-              onPress={() => setSelectedCategory(null)}
+              style={[styles.categoryFilterChip, selectedCategory === null && !expiringOn ? styles.categoryFilterChipActive : (isDark ? styles.categoryFilterChipDark : styles.categoryFilterChipLight)]}
+              onPress={() => { setSelectedCategory(null); setExpiringOn(false); }}
             >
-              <Text style={[styles.categoryFilterChipText, selectedCategory === null ? styles.categoryFilterChipTextActive : (isDark ? styles.textMuted : styles.textMutedLight)]}>
+              <Text style={[styles.categoryFilterChipText, selectedCategory === null && !expiringOn ? styles.categoryFilterChipTextActive : (isDark ? styles.textMuted : styles.textMutedLight)]}>
                 {t('documents.categories.all')}
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={[styles.categoryFilterChip, expiringOn ? styles.expiringChipActive : (isDark ? styles.categoryFilterChipDark : styles.categoryFilterChipLight)]}
+              onPress={() => { setExpiringOn(!expiringOn); setSelectedCategory(null); }}
+            >
+              <Text style={[styles.categoryFilterChipText, expiringOn ? styles.categoryFilterChipTextActive : { color: isDark ? '#ffb74d' : '#e65100' }]}>
+                {t('documents.expiringSoon')}{expiringCount ? ` · ${expiringCount}` : ''}
               </Text>
             </TouchableOpacity>
             {CATEGORIES.map(cat => (
               <TouchableOpacity
                 key={cat}
                 style={[styles.categoryFilterChip, selectedCategory === cat ? styles.categoryFilterChipActive : (isDark ? styles.categoryFilterChipDark : styles.categoryFilterChipLight)]}
-                onPress={() => setSelectedCategory(selectedCategory === cat ? null : cat)}
+                onPress={() => { setExpiringOn(false); setSelectedCategory(selectedCategory === cat ? null : cat); }}
               >
                 <Text style={[styles.categoryFilterChipText, selectedCategory === cat ? styles.categoryFilterChipTextActive : (isDark ? styles.textMuted : styles.textMutedLight)]}>
                   {getCategoryTranslation(cat)}
@@ -431,6 +452,23 @@ export const DocumentsScreen: React.FC<DocumentsScreenProps> = ({ onOpenPaywall 
             <Ionicons name="add" size={28} color={isDark ? '#64b5f6' : '#1976d2'} />
           </TouchableOpacity>
         </View>
+
+        {expiringOn && (
+          <View style={[styles.expiringRow, isTablet && styles.expiringRowTablet]}>
+            <Text style={[styles.expiringLabel, isDark ? styles.textMuted : styles.textMutedLight]}>{t('documents.expiringWithin')}</Text>
+            {[3, 6, 9, 12].map(m => (
+              <TouchableOpacity
+                key={m}
+                style={[styles.expiringMonthChip, expiringMonths === m ? styles.expiringChipActive : (isDark ? styles.categoryFilterChipDark : styles.categoryFilterChipLight)]}
+                onPress={() => setExpiringMonths(m)}
+              >
+                <Text style={[styles.categoryFilterChipText, expiringMonths === m ? styles.categoryFilterChipTextActive : (isDark ? styles.textMuted : styles.textMutedLight)]}>
+                  {t('documents.monthsShort', { count: m })}
+                </Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        )}
 
       <ScrollView style={styles.list} showsVerticalScrollIndicator={false} contentContainerStyle={isTablet ? styles.listContentTablet : undefined}>
         {Object.keys(groupedDocs).length === 0 ? (
@@ -700,6 +738,11 @@ const styles = StyleSheet.create({
   categoryFilterContent: { paddingHorizontal: 16, gap: 8, flexDirection: 'row', alignItems: 'center', height: 40 },
   categoryFilterContentTablet: { paddingHorizontal: 24 },
   categoryFilterChip: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 20, borderWidth: 1 },
+  expiringChipActive: { backgroundColor: '#ef6c00', borderColor: '#ef6c00' },
+  expiringRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginHorizontal: 16, marginBottom: 8 },
+  expiringRowTablet: { alignSelf: 'center', width: '100%', maxWidth: 800, paddingHorizontal: 24, marginHorizontal: 0 },
+  expiringLabel: { fontSize: 13, marginRight: 2 },
+  expiringMonthChip: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 16, borderWidth: 1 },
   categoryFilterChipActive: { backgroundColor: '#1976d2', borderColor: '#1976d2' },
   categoryFilterChipDark: { backgroundColor: 'rgba(255,255,255,0.06)', borderColor: 'rgba(255,255,255,0.15)' },
   categoryFilterChipLight: { backgroundColor: 'rgba(255,255,255,0.5)', borderColor: 'rgba(0,0,0,0.1)' },

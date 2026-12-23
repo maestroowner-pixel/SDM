@@ -204,6 +204,9 @@
   "documents": {
     "title": "Mga Dokumento",
     "searchPlaceholder": "Maghanap ng mga dokumento...",
+    "expiringSoon": "Malapit nang mag-expire",
+    "expiringWithin": "Sa loob ng",
+    "monthsShort": "{{count}} buwan",
     "viewDocument": "Tingnan ang Dokumento",
     "editDocument": "I-edit ang Dokumento",
     "addDocument": "Magdagdag ng Dokumento",

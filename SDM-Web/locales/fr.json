@@ -184,6 +184,9 @@
   "documents": {
     "title": "Documents",
     "searchPlaceholder": "Rechercher des documents...",
+    "expiringSoon": "Expirent bientôt",
+    "expiringWithin": "Sous",
+    "monthsShort": "{{count}} mois",
     "noDocuments": "Aucun document trouvé",
     "addDocument": "Ajouter un Document",
     "editDocument": "Modifier le Document",
