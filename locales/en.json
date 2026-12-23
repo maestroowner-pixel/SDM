@@ -750,7 +750,23 @@
   "whatsNew": {
     "title": "What's new in {{version}}",
     "ok": "Got it",
-    "v3_3_0": {
+    "v3_4_0": {
+      "compactCv": {
+        "title": "Compact CV",
+        "text": "A new Compact design: a short header, one line per contract and per certificate — 2–3 pages for a first application to a crewing agency."
+      },
+      "expiring": {
+        "title": "Expiring Soon",
+        "text": "A new filter in Documents lists what runs out within 3, 6, 9 or 12 months, soonest first — check your papers against the next contract."
+      },
+      "reminders": {
+        "title": "Your reminder times",
+        "text": "In Settings → Notifications choose when to be reminded: 12, 9, 6, 3 or 1 month, 2 weeks or 1 week before expiry."
+      },
+      "career": {
+        "title": "Sea service and pay",
+        "text": "DWT for each vessel, expected pay per day or per month, and ranks in the CV in career order, newest first."
+      },
       "fillPhoto": {
         "title": "Fill from photo",
         "text": "Tap Scan to fill in a document form and take a picture — the name, number and dates fill themselves. You check them before saving."
@@ -765,7 +781,7 @@
       },
       "fixes": {
         "title": "Fixes",
-        "text": "The keyboard no longer covers the sign-in button, windows stay clear of the status bar, scans are no longer cut off, attachments on iPhone open after updates."
+        "text": "The keyboard no longer covers the sign-in button, windows stay clear of the status bar, scans are no longer cut off, attachments on iPhone open after updates. New documents get their reminders straight away."
       }
     }
   }

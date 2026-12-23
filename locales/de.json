@@ -791,7 +791,23 @@
   "whatsNew": {
     "title": "Neu in {{version}}",
     "ok": "Verstanden",
-    "v3_3_0": {
+    "v3_4_0": {
+      "compactCv": {
+        "title": "Kompakter Lebenslauf",
+        "text": "Neues Design „Compact“: kurzer Kopf, eine Zeile pro Vertrag und pro Zertifikat — 2–3 Seiten für die erste Bewerbung bei einer Crewing-Agentur."
+      },
+      "expiring": {
+        "title": "Läuft bald ab",
+        "text": "Ein neuer Filter in Dokumente zeigt, was in 3, 6, 9 oder 12 Monaten abläuft, das Früheste zuerst — prüfen Sie Ihre Papiere für den nächsten Vertrag."
+      },
+      "reminders": {
+        "title": "Eigene Erinnerungszeiten",
+        "text": "Unter Einstellungen → Benachrichtigungen wählen Sie, wann erinnert wird: 12, 9, 6, 3 oder 1 Monat, 2 Wochen oder 1 Woche vor Ablauf."
+      },
+      "career": {
+        "title": "Seezeit und Heuer",
+        "text": "DWT für jedes Schiff, gewünschte Heuer pro Tag oder pro Monat, und Ränge im Lebenslauf in Karrierefolge, der neueste zuerst."
+      },
       "fillPhoto": {
         "title": "Per Foto ausfüllen",
         "text": "Tippen Sie im Dokumentformular auf Scan to fill und fotografieren Sie das Dokument — Name, Nummer und Daten werden automatisch ausgefüllt. Vor dem Speichern prüfen Sie sie."
@@ -806,7 +822,7 @@
       },
       "fixes": {
         "title": "Korrekturen",
-        "text": "Die Tastatur verdeckt die Anmeldetaste nicht mehr, Fenster rutschen nicht unter die Statusleiste, Scans werden nicht mehr abgeschnitten, Anhänge auf dem iPhone öffnen sich nach Updates."
+        "text": "Die Tastatur verdeckt die Anmeldetaste nicht mehr, Fenster rutschen nicht unter die Statusleiste, Scans werden nicht mehr abgeschnitten, Anhänge auf dem iPhone öffnen sich nach Updates. Neue Dokumente erhalten sofort ihre Erinnerungen."
       }
     }
   }

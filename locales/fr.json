@@ -783,7 +783,23 @@
   "whatsNew": {
     "title": "Nouveautés de la {{version}}",
     "ok": "Compris",
-    "v3_3_0": {
+    "v3_4_0": {
+      "compactCv": {
+        "title": "CV compact",
+        "text": "Nouveau design « Compact » : en-tête court, une ligne par contrat et par certificat — 2 à 3 pages pour une première candidature auprès d’une agence de recrutement."
+      },
+      "expiring": {
+        "title": "Expirent bientôt",
+        "text": "Un nouveau filtre dans Documents liste ce qui expire dans 3, 6, 9 ou 12 mois, le plus proche d’abord — vérifiez vos papiers pour le prochain contrat."
+      },
+      "reminders": {
+        "title": "Vos délais de rappel",
+        "text": "Dans Réglages → Notifications, choisissez quand être prévenu : 12, 9, 6, 3 ou 1 mois, 2 semaines ou 1 semaine avant l’expiration."
+      },
+      "career": {
+        "title": "Navigation et salaire",
+        "text": "Le DWT de chaque navire, le salaire souhaité par jour ou par mois, et les grades du CV dans l’ordre de carrière, le plus récent d’abord."
+      },
       "fillPhoto": {
         "title": "Remplir par photo",
         "text": "Dans le formulaire du document, touchez Scan to fill et prenez une photo : le nom, le numéro et les dates se remplissent seuls. Vous les vérifiez avant d’enregistrer."
@@ -798,7 +814,7 @@
       },
       "fixes": {
         "title": "Corrections",
-        "text": "Le clavier ne cache plus le bouton de connexion, les fenêtres ne passent plus sous la barre d’état, les scans ne sont plus rognés, les pièces jointes s’ouvrent sur iPhone après une mise à jour."
+        "text": "Le clavier ne cache plus le bouton de connexion, les fenêtres ne passent plus sous la barre d’état, les scans ne sont plus rognés, les pièces jointes s’ouvrent sur iPhone après une mise à jour. Les nouveaux documents reçoivent leurs rappels tout de suite."
       }
     }
   }

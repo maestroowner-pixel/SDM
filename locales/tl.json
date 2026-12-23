@@ -750,7 +750,23 @@
   "whatsNew": {
     "title": "Bago sa {{version}}",
     "ok": "Sige",
-    "v3_3_0": {
+    "v3_4_0": {
+      "compactCv": {
+        "title": "Compact na CV",
+        "text": "Bagong disenyong «Compact»: maikling header, isang linya bawat kontrata at bawat sertipiko — 2–3 pahina para sa unang aplikasyon sa crewing agency."
+      },
+      "expiring": {
+        "title": "Malapit nang mag-expire",
+        "text": "Bagong filter sa Documents na nagpapakita ng mag-e-expire sa loob ng 3, 6, 9 o 12 buwan, pinakamalapit muna — suriin ang mga papeles para sa susunod na kontrata."
+      },
+      "reminders": {
+        "title": "Sariling oras ng paalala",
+        "text": "Sa Settings → Notifications, piliin kung kailan magpapaalala: 12, 9, 6, 3 o 1 buwan, 2 linggo o 1 linggo bago mag-expire."
+      },
+      "career": {
+        "title": "Sea service at sahod",
+        "text": "DWT ng bawat barko, inaasahang sahod bawat araw o bawat buwan, at mga ranggo sa CV ayon sa karera, pinakabago muna."
+      },
       "fillPhoto": {
         "title": "Punan mula sa larawan",
         "text": "Sa form ng dokumento, i-tap ang Scan to fill at kunan ito ng larawan — kusang napupunan ang pangalan, numero at mga petsa. Sinusuri mo ang mga ito bago i-save."
@@ -765,7 +781,7 @@
       },
       "fixes": {
         "title": "Mga ayos",
-        "text": "Hindi na tinatakpan ng keyboard ang sign-in button, hindi na napupunta ang mga window sa ilalim ng status bar, hindi na naputol ang mga scan, at bumubukas ang attachments sa iPhone pagkatapos mag-update."
+        "text": "Hindi na tinatakpan ng keyboard ang sign-in button, hindi na napupunta ang mga window sa ilalim ng status bar, hindi na naputol ang mga scan, at bumubukas ang attachments sa iPhone pagkatapos mag-update. Agad nang may paalala ang mga bagong dokumento."
       }
     }
   }

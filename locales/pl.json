@@ -750,7 +750,23 @@
   "whatsNew": {
     "title": "Co nowego w {{version}}",
     "ok": "Rozumiem",
-    "v3_3_0": {
+    "v3_4_0": {
+      "compactCv": {
+        "title": "Kompaktowe CV",
+        "text": "Nowy wygląd „Compact”: krótki nagłówek, jeden wiersz na kontrakt i na certyfikat — 2–3 strony na pierwsze zgłoszenie do agencji crewingowej."
+      },
+      "expiring": {
+        "title": "Wkrótce wygasają",
+        "text": "Nowy filtr w Dokumentach pokazuje, co wygasa w ciągu 3, 6, 9 lub 12 miesięcy, od najbliższego terminu — sprawdź dokumenty pod kolejny kontrakt."
+      },
+      "reminders": {
+        "title": "Własne terminy przypomnień",
+        "text": "W Ustawienia → Powiadomienia wybierz, kiedy przypominać: 12, 9, 6, 3 lub 1 miesiąc, 2 tygodnie lub 1 tydzień przed wygaśnięciem."
+      },
+      "career": {
+        "title": "Staż i wynagrodzenie",
+        "text": "DWT każdego statku, oczekiwane wynagrodzenie dzienne lub miesięczne, a stanowiska w CV w kolejności kariery, od najnowszego."
+      },
       "fillPhoto": {
         "title": "Wypełnianie ze zdjęcia",
         "text": "W formularzu dokumentu stuknij Scan to fill i zrób zdjęcie — nazwa, numer i daty wypełnią się same. Przed zapisem je sprawdzasz."
@@ -765,7 +781,7 @@
       },
       "fixes": {
         "title": "Poprawki",
-        "text": "Klawiatura nie zasłania już przycisku logowania, okna nie wchodzą pod pasek stanu, skany nie są przycinane, załączniki na iPhonie otwierają się po aktualizacji."
+        "text": "Klawiatura nie zasłania już przycisku logowania, okna nie wchodzą pod pasek stanu, skany nie są przycinane, załączniki na iPhonie otwierają się po aktualizacji. Nowe dokumenty od razu dostają przypomnienia."
       }
     }
   }

@@ -786,7 +786,23 @@
   "whatsNew": {
     "title": "Novedades de la {{version}}",
     "ok": "Entendido",
-    "v3_3_0": {
+    "v3_4_0": {
+      "compactCv": {
+        "title": "CV compacto",
+        "text": "Nuevo diseño «Compact»: encabezado breve, una línea por contrato y por certificado: 2–3 páginas para una primera solicitud a una agencia de tripulación."
+      },
+      "expiring": {
+        "title": "Vencen pronto",
+        "text": "Un nuevo filtro en Documentos muestra lo que vence en 3, 6, 9 o 12 meses, primero lo más próximo: revise sus documentos para el próximo contrato."
+      },
+      "reminders": {
+        "title": "Sus plazos de aviso",
+        "text": "En Ajustes → Notificaciones elija cuándo recibir el aviso: 12, 9, 6, 3 o 1 mes, 2 semanas o 1 semana antes del vencimiento."
+      },
+      "career": {
+        "title": "Embarques y salario",
+        "text": "DWT de cada buque, salario esperado por día o por mes, y los cargos del CV en orden de carrera, el más reciente primero."
+      },
       "fillPhoto": {
         "title": "Rellenar con una foto",
         "text": "En el formulario del documento pulse Scan to fill y haga una foto: el nombre, el número y las fechas se rellenan solos. Los revisa antes de guardar."
@@ -801,7 +817,7 @@
       },
       "fixes": {
         "title": "Correcciones",
-        "text": "El teclado ya no tapa el botón de inicio de sesión, las ventanas no quedan bajo la barra de estado, los escaneos ya no se recortan y los adjuntos en iPhone se abren tras actualizar."
+        "text": "El teclado ya no tapa el botón de inicio de sesión, las ventanas no quedan bajo la barra de estado, los escaneos ya no se recortan y los adjuntos en iPhone se abren tras actualizar. Los documentos nuevos reciben sus avisos de inmediato."
       }
     }
   }

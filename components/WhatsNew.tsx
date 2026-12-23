@@ -15,11 +15,16 @@ const SEEN_KEY = 'whats_new_seen_version';
 const AGREEMENT_KEY = '@sdm_agreement_accepted';
 
 // Versions that have notes in locales → whatsNew.v<major>_<minor>_<patch>
-const WHATS_NEW_VERSIONS = ['3.3.0'];
+// 3.4.0 also carries the 3.3.0 notes: 3.3.0 shipped without this window.
+const WHATS_NEW_VERSIONS = ['3.4.0'];
 
 const ITEMS: { key: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { key: 'compactCv', icon: 'document-text-outline' },
+  { key: 'expiring', icon: 'hourglass-outline' },
+  { key: 'reminders', icon: 'notifications-outline' },
+  { key: 'career', icon: 'boat-outline' },
   { key: 'fillPhoto', icon: 'scan-outline' },
-  { key: 'fileNames', icon: 'document-text-outline' },
+  { key: 'fileNames', icon: 'folder-open-outline' },
   { key: 'design', icon: 'sparkles-outline' },
   { key: 'fixes', icon: 'construct-outline' },
 ];
