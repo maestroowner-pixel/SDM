@@ -276,13 +276,14 @@ export const buildPanelsCvHtml = (c: PanelsCvContext): string => {
     .c-dur { color:${accent}; font-weight:bold; font-size:9.5px; }
     .c-pos { font-weight:600; margin-top:1px; }
     .c-co { color:#666; font-weight:normal; }
-    .facts { display:grid; grid-template-columns:repeat(3, 1fr); column-gap:14px; margin-top:5px; }
-    .facts .kv { border-bottom:none; padding:1px 0; flex-direction:column; gap:0; }
+    .facts { display:flex; flex-wrap:wrap; column-gap:14px; row-gap:1px; margin-top:4px; }
+    .facts .kv { border-bottom:none; padding:0; gap:4px; align-items:baseline; }
     .facts .k { width:auto; font-size:8.5px; text-transform:uppercase; letter-spacing:.3px; }
     .c-note { margin-top:5px; padding-top:5px; border-top:1px dotted #ddd; color:#444; font-style:italic; }
-    .doc-group { margin-bottom:8px; page-break-inside:avoid; break-inside:avoid; }
+    .doc-group { margin-bottom:8px; }
+    .doc-group tr { page-break-inside:avoid; break-inside:avoid; }
     .doc-group:last-child { margin-bottom:0; }
-    .doc-cat { font-weight:bold; color:#444; margin-bottom:3px; }
+    .doc-cat { font-weight:bold; color:#444; margin-bottom:3px; page-break-after:avoid; break-after:avoid; }
     .doc-cat span { color:#999; font-weight:normal; }
     table { width:100%; border-collapse:collapse; }
     th { background:${rgba(accent, 0.12)}; color:${accent}; text-align:left; font-size:9px; padding:4px 7px; }

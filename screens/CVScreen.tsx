@@ -267,7 +267,7 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
 
     // Education + контактный QR справа (одна строка). Показываем рядом с образованием (дизайны 1–3).
     const educationHtml = (educationInnerHtml || contactQrCell) ? `
-      <div class="section" style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;page-break-inside:avoid;">
+      <div class="section" style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
         <div style="flex:1;min-width:0;">${educationInnerHtml}</div>
         ${contactQrCell}
       </div>` : '';
@@ -331,10 +331,11 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
     // ── Design 2: Navy Executive ──────────────────────────────────────────────
     if (design === 2) return `
 <!DOCTYPE html><html><head><meta charset="UTF-8"><style>
-  @page { size: A4; margin: 0; }
+  @page { size: A4; margin: 14mm 0; }
+  @page :first { margin-top: 0; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: 'Georgia', serif; color: #222; font-size: 11px; line-height: 1.5; }
-  .page { padding: 20mm; }
+  .page { padding: 8mm 20mm 0; }
   .top-bar { background: #002147; padding: 24px 20mm; display: flex; align-items: center; justify-content: space-between; page-break-inside: avoid; }
   .top-bar-left { flex: 1; }
   .top-name { color: #ffffff; font-size: 26px; font-weight: bold; letter-spacing: 1px; margin-bottom: 4px; }
@@ -573,7 +574,7 @@ export const CVScreen: React.FC<{ onDisableSwipe?: () => void }> = ({ onDisableS
   .qr-stamp { display: flex; align-items: center; margin-bottom: 14px; }
   .qr-stamp img { width: 36px; height: 36px; margin-right: 7px; opacity: 0.6; }
   .qr-stamp span { font-size: 8px; color: #bbb; }
-  h2 { font-size: 10px; font-weight: 700; color: #00796b; text-transform: uppercase; letter-spacing: 2px; margin: 18px 0 8px 0; page-break-inside: avoid; }
+  h2 { font-size: 10px; font-weight: 700; color: #00796b; text-transform: uppercase; letter-spacing: 2px; margin: 18px 0 8px 0; page-break-inside: avoid; page-break-after: avoid; break-after: avoid; }
   .divider { height: 1px; background: #e0e0e0; margin-bottom: 10px; }
   table { width: 100%; border-collapse: collapse; margin-top: 6px; }
   th { text-align: left; font-size: 9px; font-weight: 700; color: #00796b; text-transform: uppercase; letter-spacing: 1px; padding: 5px 8px; border-bottom: 2px solid #00796b; }

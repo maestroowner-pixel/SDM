@@ -311,7 +311,7 @@ const buildBlocks = (state: any, isPremium: boolean, cfg: CvDesignConfig) => {
     </div>` : '';
 
   const educationHtml = (educationInner || contactQrCell) ? `
-    <div class="section" style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;page-break-inside:avoid;">
+    <div class="section" style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;">
       <div style="flex:1;min-width:0;">${educationInner}</div>
       ${contactQrCell}
     </div>` : '';
@@ -364,7 +364,7 @@ const baseCss = (cfg: CvDesignConfig) => {
     body { font-family: ${fam}; color: #2b2b2b; font-size: 11px; line-height: 1.45; }
     h1 { color: ${accent}; font-size: 24px; margin: 0 0 6px 0; letter-spacing: .3px; }
     h2 { color: ${accent}; font-size: 13.5px; margin: 18px 0 10px 0; text-transform: ${hCase};
-         letter-spacing: .5px; page-break-inside: avoid; }
+         letter-spacing: .5px; page-break-inside: avoid; page-break-after: avoid; break-after: avoid; }
     .section { margin-bottom: 16px; }
     table { width: 100%; border-collapse: collapse; margin-top: 8px; }
     th { background: ${accent}; color: #fff; padding: 6px 8px; text-align: left; font-size: 10px; font-weight: 600; }
@@ -406,13 +406,14 @@ const singleColumn = (b: any, cfg: CvDesignConfig): string => {
 
   if (cfg.layout === 'executive') {
     extraCss = `
-      @page { margin: 0; }
+      @page { margin: 14mm 0; }
+      @page :first { margin-top: 0; }
       .top-bar { background: ${accent}; padding: 22px 18mm; display:flex; align-items:center; justify-content:space-between; page-break-inside:avoid; }
       .top-name { color:#fff; font-size:25px; font-weight:bold; letter-spacing:1px; }
       .top-position { color:${hexToRgba('#ffffff', 0.85)}; font-size:13px; font-style:italic; margin-top:4px; }
       .top-contact { color:${hexToRgba('#ffffff', 0.75)}; font-size:10px; margin-top:5px; }
       .top-photo { width:96px; height:124px; object-fit:cover; border:3px solid #fff; margin-left:20px; }
-      .page { padding: 16mm 18mm; }
+      .page { padding: 8mm 18mm 0; }
       h1 { display:none; }`;
     header = `
       <div class="top-bar">
@@ -837,13 +838,14 @@ const panelsLayout = (state: any, b: any, isPremium: boolean, cfg: CvDesignConfi
     .c-dur { color:${accent}; font-weight:bold; font-size:9.5px; }
     .c-pos { font-weight:600; margin-top:1px; }
     .c-co { color:#666; font-weight:normal; }
-    .facts { display:grid; grid-template-columns:repeat(3, 1fr); column-gap:14px; margin-top:5px; }
-    .facts .kv { border-bottom:none; padding:1px 0; flex-direction:column; gap:0; }
+    .facts { display:flex; flex-wrap:wrap; column-gap:14px; row-gap:1px; margin-top:4px; }
+    .facts .kv { border-bottom:none; padding:0; gap:4px; align-items:baseline; }
     .facts .k { width:auto; font-size:8.5px; text-transform:uppercase; letter-spacing:.3px; }
     .c-note { margin-top:5px; padding-top:5px; border-top:1px dotted #ddd; color:#444; font-style:italic; }
-    .doc-group { margin-bottom:8px; page-break-inside:avoid; break-inside:avoid; }
+    .doc-group { margin-bottom:8px; }
+    .doc-group tr { page-break-inside:avoid; break-inside:avoid; }
     .doc-group:last-child { margin-bottom:0; }
-    .doc-cat { font-weight:bold; color:#444; margin-bottom:3px; }
+    .doc-cat { font-weight:bold; color:#444; margin-bottom:3px; page-break-after:avoid; break-after:avoid; }
     .doc-cat span { color:#999; font-weight:normal; }
     table { width:100%; border-collapse:collapse; }
     th { background:${hexToRgba(accent, 0.12)}; color:${accent}; text-align:left; font-size:9px; padding:4px 7px; }
