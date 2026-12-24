@@ -238,6 +238,16 @@ export const MANUAL_STEPS: StepGroup[] = [
             ],
           },
           {
+            t: 'See what expires soon',
+            steps: [
+              'Click the orange **Expiring Soon** chip next to **All**',
+              'Under the search field pick the window: **3**, **6**, **9** or **12 mo**',
+              'The list shows those documents, soonest expiry first; expired ones are included',
+              'Click **All** or a category to leave the list',
+            ],
+            note: 'Checking papers for a new contract? A 6-month contract plus a margin is the 9-month window.',
+          },
+          {
             t: 'Change or delete a document',
             steps: [
               'On the document card: **pencil** to edit, **bin** to delete',
@@ -256,11 +266,11 @@ export const MANUAL_STEPS: StepGroup[] = [
             steps: [
               '**+** (top right)',
               'Type the vessel name, pick the vessel type and position',
-              'Type flag, tonnage, engine, company; DP class and system; crane make, type and SWL',
+              'Type flag, GRT and DWT, engine, company; DP class and system; crane make, type and SWL',
               'Set **Sign On**; leave **Sign Off** empty while you are on board',
               '**Save**',
             ],
-            note: 'Free plan: the first 6 contracts.',
+            note: 'Free plan: the first 6 contracts. A contract without Sign Off counts up to today.',
           },
           {
             t: 'Attach a discharge or contract file',
@@ -348,6 +358,7 @@ export const MANUAL_STEPS: StepGroup[] = [
             steps: [
               'Left panel → **Design**',
               'Pick a **Layout**, an **Accent color** (or type a HEX) and a **Font**',
+              'For a first application to a crewing agency pick **Compact**: one line per contract and per certificate, 2–3 pages',
               '**Elements**: photo, QR codes, uppercase headings, striped tables',
               'The preview on the right changes at once',
             ],
@@ -359,6 +370,7 @@ export const MANUAL_STEPS: StepGroup[] = [
               'Left panel → **Content**',
               '**Sections** — switch on or off, move up or down',
               'Hide table columns; untick documents or contracts you do not want in this CV',
+              'Sea service: untick **Sea time by rank and vessel type** to leave out the summary above the table',
             ],
           },
           {
