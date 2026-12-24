@@ -35,7 +35,8 @@ export const FormSelect: React.FC<Props> = ({ label, value, options, onChange, r
         ]}
         onPress={() => setVisible(true)}
       >
-        <Text style={[
+        {/* One line, shrinking to fit: a narrow box (Currency) must not wrap or push the chevron out. */}
+        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[
           styles.selectText,
           isDark ? styles.textLight : styles.textDark,
           !selectedOption && styles.placeholder
@@ -118,6 +119,8 @@ const styles = StyleSheet.create({
   },
   selectText: {
     fontSize: 16,
+    flex: 1,
+    marginRight: 6,
   },
   textLight: {
     color: '#fff',
