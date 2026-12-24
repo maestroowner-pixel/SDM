@@ -21,7 +21,7 @@ import { playShipBellSound } from '../utils/sound';
 import { useTablet } from '../hooks/useTablet'; // ← ДОБАВЛЕНО
 import Constants from 'expo-constants';
 
-const APP_VERSION = Constants.expoConfig?.version ?? '3.3.0';
+const APP_VERSION = Constants.expoConfig?.version ?? '3.4.0';
 
 const TERMS_URL = 'https://sdm.kuka-soft.com/terms-of-service';
 const PRIVACY_URL = 'https://sdm.kuka-soft.com/privacy-policy';
