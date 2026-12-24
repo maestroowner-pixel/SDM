@@ -265,6 +265,16 @@ export const MANUAL_STEPS: StepGroup[] = [
             ],
           },
           {
+            t: 'See what expires soon',
+            steps: [
+              'Tap the orange **Expiring Soon** chip next to **All**',
+              'Under the search field pick the window: **3**, **6**, **9** or **12 mo**',
+              'The list shows those documents, soonest expiry first; expired ones are included',
+              'Tap **All** or a category to leave the list',
+            ],
+            note: 'Checking papers for a new contract? A 6-month contract plus a margin is the 9-month window.',
+          },
+          {
             t: 'Change or delete a document',
             steps: [
               'On the document card: **pencil** to edit, **bin** to delete',
@@ -300,11 +310,12 @@ export const MANUAL_STEPS: StepGroup[] = [
             steps: [
               '**+** (top right)',
               'Type the vessel name and pick the vessel type and position',
-              'Type flag, gross tonnage, engine type and power, company',
+              'Type flag, gross tonnage (GRT), deadweight (DWT), engine type and power, company',
               'Set **Sign On**; leave **Sign Off** empty while you are still on board',
               'DP vessel: type DP class and DP system; crane operator: crane make, type and SWL',
               '**Save**',
             ],
+            note: 'A contract without Sign Off counts up to today.',
           },
           {
             t: 'Attach a contract document or discharge',
@@ -386,7 +397,9 @@ export const MANUAL_STEPS: StepGroup[] = [
             steps: [
               'Fill in Personal Information, Documents and Sea Service first',
               'Open **Maritime CV**',
-              'Pick a design — Classic, Executive, Minimal, Offshore or Panels',
+              'Pick a design — Classic, Executive, Minimal, Offshore, Panels or Compact',
+              'For a first application to a crewing agency pick **Compact**: one line per contract and per certificate, 2–3 pages',
+              'Untick **Sea time by rank and vessel type** to leave out the summary above the sea service table',
               '**Generate & Share PDF**',
               'Send it by email or a messenger, or save it to Files',
             ],
