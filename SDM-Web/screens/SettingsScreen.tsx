@@ -242,7 +242,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({ onOpenPaywall })
 
   const openUrl = (url: string) => Linking.openURL(url).catch(() => {});
 
-  const version = (Constants.expoConfig?.version as string) || '1.0.0';
+  const version = (Constants.expoConfig?.version as string) || '3.4.0';
 
   return (
     <SafeAreaView style={{ flex: 1 }} edges={['left', 'right', 'bottom']}>
