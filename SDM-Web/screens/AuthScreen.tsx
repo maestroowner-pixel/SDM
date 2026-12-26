@@ -135,7 +135,7 @@ export const AuthScreen: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   // ── Login / Register / Forgot ──────────────────────────────────────────────
   const renderForm = () => (
     <>
-      <Image source={require('../assets/images/sdm_icon.png')} style={styles.logo} resizeMode="contain" />
+      <Image source={require('../assets/images/logo-cube.png')} style={styles.logo} resizeMode="contain" />
       <Text style={[styles.title, { color: theme.text }]}>
         {mode === 'login' ? 'Sign in' : mode === 'register' ? 'Create account' : 'Reset password'}
       </Text>
