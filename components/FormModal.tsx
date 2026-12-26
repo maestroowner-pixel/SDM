@@ -40,7 +40,12 @@ export const FormModal: React.FC<Props> = ({ visible, title, onClose, children }
             isDark ? styles.modalDark : styles.modalLight
           ]}>
             <View style={styles.header}>
-              <Text style={[styles.title, isDark ? styles.textLight : styles.textDark]}>
+              <Text
+                style={[styles.title, isDark ? styles.textLight : styles.textDark]}
+                numberOfLines={2}
+                adjustsFontSizeToFit
+                minimumFontScale={0.7}
+              >
                 {title}
               </Text>
               <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
@@ -103,6 +108,10 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '600',
+    // Длинный заголовок (или крупный системный шрифт) сжимается и переносится,
+    // а не выталкивает крестик за край окна
+    flex: 1,
+    marginRight: 12,
   },
   textLight: {
     color: '#fff',
@@ -112,6 +121,7 @@ const styles = StyleSheet.create({
   },
   closeBtn: {
     padding: 4,
+    flexShrink: 0,
   },
   scrollView: {
     paddingHorizontal: 20,

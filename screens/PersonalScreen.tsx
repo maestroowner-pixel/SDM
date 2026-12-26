@@ -128,7 +128,7 @@ export const PersonalScreen: React.FC = () => {
   );
 
   return (
-    <SafeAreaView style={styles.container} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={styles.container} edges={['left', 'right']}>
       <Image
         source={GHOST_OCTOPUS_IMAGE}
         style={[styles.octopusBackground, { opacity: isDark ? 0.08 : 0.15, tintColor: isDark ? '#64b5f6' : '#2B7CC1' }]}
