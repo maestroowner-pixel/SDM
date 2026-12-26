@@ -824,6 +824,20 @@
         "title": "Korrekturen",
         "text": "Die Tastatur verdeckt die Anmeldetaste nicht mehr, Fenster rutschen nicht unter die Statusleiste, Scans werden nicht mehr abgeschnitten, Anhänge auf dem iPhone öffnen sich nach Updates. Neue Dokumente erhalten sofort ihre Erinnerungen."
       }
+    },
+    "v3_4_1": {
+      "tabs": {
+        "title": "Lebendigere Tableiste",
+        "text": "Der aktive Tab rückt in die Mitte der Leiste, und sein Symbol dreht sich beim Tippen und beim Wischen zwischen den Bildschirmen."
+      },
+      "manual": {
+        "title": "Schritt-für-Schritt-Anleitung",
+        "text": "Manual → Step by step erklärt jetzt Expiring Soon, GRT und DWT, Verträge ohne Sign Off und das CV-Design Compact."
+      },
+      "fixes": {
+        "title": "Fehlerbehebungen",
+        "text": "Unter Scans bleibt das Symbol der Schaltfläche „Archivieren & senden“ an seinem Platz, lange Beschriftungen passen in jeder Sprache."
+      }
     }
   }
 }

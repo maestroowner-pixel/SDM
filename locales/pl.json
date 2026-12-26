@@ -783,6 +783,20 @@
         "title": "Poprawki",
         "text": "Klawiatura nie zasłania już przycisku logowania, okna nie wchodzą pod pasek stanu, skany nie są przycinane, załączniki na iPhonie otwierają się po aktualizacji. Nowe dokumenty od razu dostają przypomnienia."
       }
+    },
+    "v3_4_1": {
+      "tabs": {
+        "title": "Żywszy pasek kart",
+        "text": "Aktywna karta ustawia się na środku paska, a jej ikona obraca się po dotknięciu i przy przewijaniu ekranów."
+      },
+      "manual": {
+        "title": "Instrukcja krok po kroku",
+        "text": "Manual → Step by step opisuje teraz Expiring Soon, GRT i DWT, kontrakt bez Sign Off oraz projekt CV Compact."
+      },
+      "fixes": {
+        "title": "Poprawki",
+        "text": "W Skanach ikona przycisku „Archiwizuj i wyślij” już się nie przesuwa, a długie podpisy przycisków mieszczą się w każdym języku."
+      }
     }
   }
 }

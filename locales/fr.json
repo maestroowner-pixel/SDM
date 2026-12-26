@@ -816,6 +816,20 @@
         "title": "Corrections",
         "text": "Le clavier ne cache plus le bouton de connexion, les fenêtres ne passent plus sous la barre d’état, les scans ne sont plus rognés, les pièces jointes s’ouvrent sur iPhone après une mise à jour. Les nouveaux documents reçoivent leurs rappels tout de suite."
       }
+    },
+    "v3_4_1": {
+      "tabs": {
+        "title": "Barre d'onglets plus vivante",
+        "text": "L'onglet actif se place au centre de la barre, et son icône pivote quand vous le touchez ou passez d'un écran à l'autre."
+      },
+      "manual": {
+        "title": "Guide pas à pas",
+        "text": "Manual → Step by step présente désormais Expiring Soon, GRT et DWT, le contrat sans Sign Off et le design de CV Compact."
+      },
+      "fixes": {
+        "title": "Corrections",
+        "text": "Dans Scans, l'icône du bouton « Archiver et Envoyer » ne se décale plus, et les libellés longs tiennent dans toutes les langues."
+      }
     }
   }
 }

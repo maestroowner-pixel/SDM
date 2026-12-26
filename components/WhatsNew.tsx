@@ -14,20 +14,26 @@ const SEEN_KEY = 'whats_new_seen_version';
 // Same key as in SplashScreen: set once the user accepted the terms on first launch.
 const AGREEMENT_KEY = '@sdm_agreement_accepted';
 
-// Versions that have notes in locales → whatsNew.v<major>_<minor>_<patch>
+// Versions that have notes in locales → whatsNew.v<major>_<minor>_<patch>, each with its own items.
 // 3.4.0 also carries the 3.3.0 notes: 3.3.0 shipped without this window.
-const WHATS_NEW_VERSIONS = ['3.4.0'];
-
-const ITEMS: { key: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { key: 'compactCv', icon: 'document-text-outline' },
-  { key: 'expiring', icon: 'hourglass-outline' },
-  { key: 'reminders', icon: 'notifications-outline' },
-  { key: 'career', icon: 'boat-outline' },
-  { key: 'fillPhoto', icon: 'scan-outline' },
-  { key: 'fileNames', icon: 'folder-open-outline' },
-  { key: 'design', icon: 'sparkles-outline' },
-  { key: 'fixes', icon: 'construct-outline' },
-];
+const ITEMS_BY_VERSION: Record<string, { key: string; icon: keyof typeof Ionicons.glyphMap }[]> = {
+  '3.4.0': [
+    { key: 'compactCv', icon: 'document-text-outline' },
+    { key: 'expiring', icon: 'hourglass-outline' },
+    { key: 'reminders', icon: 'notifications-outline' },
+    { key: 'career', icon: 'boat-outline' },
+    { key: 'fillPhoto', icon: 'scan-outline' },
+    { key: 'fileNames', icon: 'folder-open-outline' },
+    { key: 'design', icon: 'sparkles-outline' },
+    { key: 'fixes', icon: 'construct-outline' },
+  ],
+  '3.4.1': [
+    { key: 'tabs', icon: 'apps-outline' },
+    { key: 'manual', icon: 'book-outline' },
+    { key: 'fixes', icon: 'construct-outline' },
+  ],
+};
+const WHATS_NEW_VERSIONS = Object.keys(ITEMS_BY_VERSION);
 
 // Read at app start — before the first-launch consent can write the key — so that
 // "no agreement yet" reliably means a fresh install, not an update.
@@ -76,7 +82,7 @@ export const WhatsNew: React.FC = () => {
         <View style={[styles.card, { backgroundColor: c.card, borderColor: c.border }]}>
           <Text style={[styles.title, { color: c.text }]}>{t('whatsNew.title', { version })}</Text>
           <ScrollView style={styles.list} contentContainerStyle={{ gap: 16 }} showsVerticalScrollIndicator={false}>
-            {ITEMS.map(it => (
+            {(ITEMS_BY_VERSION[version] ?? []).map(it => (
               <View key={it.key} style={styles.row}>
                 <View style={[styles.icon, { backgroundColor: c.iconBg }]}>
                   <Ionicons name={it.icon} size={22} color={c.accent} />

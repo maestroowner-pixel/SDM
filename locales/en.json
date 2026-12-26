@@ -783,6 +783,20 @@
         "title": "Fixes",
         "text": "The keyboard no longer covers the sign-in button, windows stay clear of the status bar, scans are no longer cut off, attachments on iPhone open after updates. New documents get their reminders straight away."
       }
+    },
+    "v3_4_1": {
+      "tabs": {
+        "title": "Livelier tab bar",
+        "text": "The active tab moves to the centre of the bar, and its icon turns over when you tap it or swipe between screens."
+      },
+      "manual": {
+        "title": "Step-by-step guide",
+        "text": "Manual → Step by step now covers Expiring Soon, GRT and DWT, a contract without Sign Off and the Compact CV design."
+      },
+      "fixes": {
+        "title": "Fixes",
+        "text": "In Scans the Archive & Send button keeps its icon inside, and long button labels fit in every language."
+      }
     }
   }
 }

@@ -819,6 +819,20 @@
         "title": "Correcciones",
         "text": "El teclado ya no tapa el botón de inicio de sesión, las ventanas no quedan bajo la barra de estado, los escaneos ya no se recortan y los adjuntos en iPhone se abren tras actualizar. Los documentos nuevos reciben sus avisos de inmediato."
       }
+    },
+    "v3_4_1": {
+      "tabs": {
+        "title": "Barra de pestañas más viva",
+        "text": "La pestaña activa se coloca en el centro de la barra y su icono gira al tocarla o al deslizar entre pantallas."
+      },
+      "manual": {
+        "title": "Guía paso a paso",
+        "text": "Manual → Step by step ahora explica Expiring Soon, GRT y DWT, el contrato sin Sign Off y el diseño de CV Compact."
+      },
+      "fixes": {
+        "title": "Correcciones",
+        "text": "En Escaneos el icono del botón «Archivar y Enviar» ya no se desplaza, y las etiquetas largas caben en todos los idiomas."
+      }
     }
   }
 }

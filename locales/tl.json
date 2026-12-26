@@ -783,6 +783,20 @@
         "title": "Mga ayos",
         "text": "Hindi na tinatakpan ng keyboard ang sign-in button, hindi na napupunta ang mga window sa ilalim ng status bar, hindi na naputol ang mga scan, at bumubukas ang attachments sa iPhone pagkatapos mag-update. Agad nang may paalala ang mga bagong dokumento."
       }
+    },
+    "v3_4_1": {
+      "tabs": {
+        "title": "Mas buhay na tab bar",
+        "text": "Napupunta sa gitna ng bar ang aktibong tab, at umiikot ang icon nito kapag pinindot o kapag nag-swipe sa pagitan ng mga screen."
+      },
+      "manual": {
+        "title": "Gabay na hakbang-hakbang",
+        "text": "Saklaw na ngayon ng Manual → Step by step ang Expiring Soon, GRT at DWT, kontratang walang Sign Off at ang Compact na disenyo ng CV."
+      },
+      "fixes": {
+        "title": "Mga pag-aayos",
+        "text": "Sa Scans, hindi na lumilihis ang icon ng button na I-archive at Ipadala, at kasya na ang mahahabang label sa lahat ng wika."
+      }
     }
   }
 }
