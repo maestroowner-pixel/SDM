@@ -596,7 +596,7 @@ export const ScansScreen: React.FC = () => {
             ) : (
               <Ionicons name="share-outline" size={20} color="#fff" />
             )}
-            <Text style={styles.actionButtonText}>
+            <Text style={styles.actionButtonText} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.8}>
               {archiving ? t('scans.archiving') : t('scans.archiveAndSend')}
             </Text>
           </TouchableOpacity>
@@ -941,6 +941,7 @@ const styles = StyleSheet.create({
     height: 48,
     borderRadius: 12,
     gap: 8,
+    paddingHorizontal: 12,
   },
   deleteButton: {
     backgroundColor: '#f44336',
@@ -955,6 +956,10 @@ const styles = StyleSheet.create({
     color: '#fff',
     fontSize: 15,
     fontWeight: '600',
+    // Длинная подпись («Архивировать и отправить») переносится внутри кнопки,
+    // а не раздвигает ряд и не выталкивает иконку за левый край
+    flexShrink: 1,
+    textAlign: 'center',
   },
   textLight: {
     color: '#fff',
