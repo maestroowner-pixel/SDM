@@ -15,7 +15,7 @@ export const MANUAL_STEPS: StepGroup[] = [
       {
         id: 'first',
         title: 'First visit',
-        path: ['web.kuka-soft.com'],
+        path: ['sdmweb.kuka-soft.com'],
         intro: 'SDM Web works in the browser straight away, without an account. Your records are kept in this browser. A fictional seafarer fills every screen so you can try everything first.',
         acts: [
           {

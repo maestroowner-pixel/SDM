@@ -9,6 +9,8 @@ import {
   ScrollView,
   Image,
   Modal,
+  Animated,
+  Easing,
 } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
@@ -16,6 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { UI_THEME } from './utils/theme';
+import { migrateFromOldDomain } from './utils/domainMigration';
 import { t } from './utils/i18n';
 import { DataProvider, useData } from './contexts/DataContext';
 import { LanguageProvider } from './contexts/LanguageContext';
@@ -118,36 +121,21 @@ const Shell: React.FC = () => {
         {/* Sidebar */}
         <View style={[styles.sidebar, { backgroundColor: theme.navBg }]}>
           <View style={styles.brand}>
-            <Image source={require('./assets/images/sdm_icon.png')} style={styles.brandLogo} resizeMode="contain" />
+            <Image source={require('./assets/images/logo-cube.png')} style={styles.brandLogo} resizeMode="contain" />
             <Text style={[styles.brandText, { color: theme.text }]}>SDM Web</Text>
           </View>
           <ScrollView showsVerticalScrollIndicator={false}>
             {tabs.map(tab => {
               const active = tab.id === activeTab;
               return (
-                <Pressable
+                <SidebarItem
                   key={tab.id}
+                  icon={tab.icon}
+                  label={t(tab.label)}
+                  active={active}
+                  theme={theme}
                   onPress={() => setActiveTab(tab.id)}
-                  style={[
-                    styles.navItem,
-                    active && { backgroundColor: UI_THEME.colors.cyanGlass },
-                  ]}
-                >
-                  <Ionicons
-                    name={tab.icon as any}
-                    size={24}
-                    color={active ? theme.primary : theme.iconInactive}
-                  />
-                  <Text
-                    style={[
-                      styles.navLabel,
-                      { color: active ? theme.primary : theme.text },
-                    ]}
-                    numberOfLines={1}
-                  >
-                    {t(tab.label)}
-                  </Text>
-                </Pressable>
+                />
               );
             })}
           </ScrollView>
@@ -179,7 +167,13 @@ const AuthGate: React.FC = () => {
   return <Shell />;
 };
 
+// Data from the old address must be in place before DataProvider reads storage.
+const migration = migrateFromOldDomain();
+
 export default function App() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => { migration.then(() => setReady(true)); }, []);
+  if (!ready) return null;
   return (
     <SafeAreaProvider>
       <LanguageProvider>
@@ -198,6 +192,65 @@ export default function App() {
     </SafeAreaProvider>
   );
 }
+
+// Пункт бокового меню. Как на телефоне: когда пункт становится активным (или по
+// повторному щелчку), значок делает оборот вокруг вертикальной оси. При наведении
+// мыши значок чуть подрастает и отодвигается вправо.
+const SidebarItem: React.FC<{
+  icon: string;
+  label: string;
+  active: boolean;
+  theme: any;
+  onPress: () => void;
+}> = ({ icon, label, active, theme, onPress }) => {
+  const spin = React.useRef(new Animated.Value(0)).current;
+  const hover = React.useRef(new Animated.Value(0)).current;
+
+  const runSpin = React.useCallback(() => {
+    spin.stopAnimation();
+    spin.setValue(0);
+    Animated.timing(spin, {
+      toValue: 1,
+      duration: 780,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: false, // в вебе нативного драйвера нет
+    }).start();
+  }, [spin]);
+
+  const wasActive = React.useRef(active);
+  useEffect(() => {
+    if (active && !wasActive.current) runSpin();
+    wasActive.current = active;
+  }, [active, runSpin]);
+
+  const setHover = (to: number) =>
+    Animated.timing(hover, { toValue: to, duration: 160, useNativeDriver: false }).start();
+
+  return (
+    <Pressable
+      onPress={() => { if (active) runSpin(); onPress(); }}
+      onHoverIn={() => setHover(1)}
+      onHoverOut={() => setHover(0)}
+      style={[styles.navItem, active && { backgroundColor: UI_THEME.colors.cyanGlass }]}
+    >
+      <Animated.View
+        style={{
+          transform: [
+            { perspective: 400 },
+            { translateX: hover.interpolate({ inputRange: [0, 1], outputRange: [0, 3] }) },
+            { scale: hover.interpolate({ inputRange: [0, 1], outputRange: [1, 1.15] }) },
+            { rotateY: spin.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) },
+          ],
+        }}
+      >
+        <Ionicons name={icon as any} size={24} color={active ? theme.primary : theme.iconInactive} />
+      </Animated.View>
+      <Text style={[styles.navLabel, { color: active ? theme.primary : theme.text }]} numberOfLines={1}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+};
 
 const styles = StyleSheet.create({
   root: { flex: 1 },

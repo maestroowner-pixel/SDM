@@ -1,0 +1,14 @@
+// SDM Web at sdmweb.kuka-soft.com (moved from web.kuka-soft.com / Firebase Hosting on 26 Dec 2026).
+// Deploy: npm run deploy  (= expo export -p web, then npx wrangler@4.148.0 deploy)
+// The old Firebase site now serves only legacy/ (redirect + data bridge): npm run deploy:legacy
+{
+  "name": "kuka-sdm-web",
+  "compatibility_date": "2026-12-26",
+  "assets": {
+    "directory": "dist",
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [
+    { "pattern": "sdmweb.kuka-soft.com", "custom_domain": true }
+  ]
+}

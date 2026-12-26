@@ -41,7 +41,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "build": "expo export -p web --clear",
-    "deploy": "npm run build && npx -y firebase-tools@latest deploy --only hosting"
+    "deploy": "npm run build && npx -y wrangler@4.148.0 deploy",
+    "deploy:legacy": "npx -y firebase-tools@latest deploy --only hosting"
   },
   "private": true
 }

@@ -56,7 +56,7 @@ export const MANUAL_STEPS: StepGroup[] = [
         id: 'account',
         title: 'Account & sync',
         path: ['Settings', 'Account & Sync'],
-        intro: 'Optional. With an account your records open on your other devices and in SDM Web (web.kuka-soft.com) and stay in sync. Scans and attachments are not synced.',
+        intro: 'Optional. With an account your records open on your other devices and in SDM Web (sdmweb.kuka-soft.com) and stay in sync. Scans and attachments are not synced.',
         acts: [
           {
             t: 'Create an account',
