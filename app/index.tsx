@@ -12,6 +12,7 @@ import {
   FlatList,
   Dimensions, 
   Animated, 
+  Easing, 
   Modal 
 } from 'react-native';
 import { 
@@ -157,8 +158,9 @@ type NavCarouselProps = {
   theme: typeof UI_THEME.colors.dark;
 };
 
-// Иконка вкладки; активная — в светящейся стеклянной «капсуле»
-const NavIcon: React.FC<{ icon: string; isActive: boolean; theme: typeof UI_THEME.colors.dark }> = ({ icon, isActive, theme }) => (
+// Иконка вкладки; активная — в светящейся стеклянной «капсуле».
+// spin (0→1) крутит саму иконку на 360° вокруг вертикальной оси.
+const NavIcon: React.FC<{ icon: string; isActive: boolean; theme: typeof UI_THEME.colors.dark; spin?: Animated.Value }> = ({ icon, isActive, theme, spin }) => (
   <View
     style={[
       styles.navPill,
@@ -169,10 +171,62 @@ const NavIcon: React.FC<{ icon: string; isActive: boolean; theme: typeof UI_THEM
       },
     ]}
   >
-    <Ionicons name={icon as any} size={ICON_SIZE} color={isActive ? theme.primary : theme.iconInactive} />
+    <Animated.View
+      style={spin ? {
+        transform: [
+          { perspective: 400 },
+          { rotateY: spin.interpolate({ inputRange: [0, 1], outputRange: ['0deg', '360deg'] }) },
+        ],
+      } : undefined}
+    >
+      <Ionicons name={icon as any} size={ICON_SIZE} color={isActive ? theme.primary : theme.iconInactive} />
+    </Animated.View>
   </View>
 );
 
+// Кнопка вкладки: иконка делает полный оборот вокруг вертикальной оси,
+// когда вкладка становится активной (нажатие или свайп экрана) и при повторном нажатии
+const NavButton: React.FC<{
+  icon: string;
+  isActive: boolean;
+  theme: typeof UI_THEME.colors.dark;
+  onPress: () => void;
+  style: any;
+}> = ({ icon, isActive, theme, onPress, style }) => {
+  const spin = useRef(new Animated.Value(0)).current;
+  const runSpin = useCallback(() => {
+    spin.stopAnimation();
+    spin.setValue(0);
+    Animated.timing(spin, {
+      toValue: 1,
+      duration: 780,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    }).start();
+  }, [spin]);
+
+  // Стала активной — крутимся. Начальное значение = isActive, чтобы кнопка,
+  // заново смонтированная списком, не крутилась сама по себе
+  const wasActive = useRef(isActive);
+  useEffect(() => {
+    if (isActive && !wasActive.current) runSpin();
+    wasActive.current = isActive;
+  }, [isActive, runSpin]);
+
+  const handlePress = () => {
+    if (isActive) runSpin(); // уже активная — эффект не сработает, крутим сами
+    onPress();
+  };
+  return (
+    <TouchableOpacity style={style} onPress={handlePress} activeOpacity={0.6}>
+      <NavIcon icon={icon} isActive={isActive} theme={theme} spin={spin} />
+    </TouchableOpacity>
+  );
+};
+
+// Карусель вкладок (телефон): список повторён 3 раза, чтобы листать по кругу.
+// Активная вкладка всегда подъезжает в центр панели; при свободном листании
+// кнопки «защёлкиваются» так, чтобы одна из них стояла ровно по центру.
 const NavCarousel: React.FC<NavCarouselProps> = ({ tabs, activeTab, onTabPress, theme }) => {
   const flatListRef = useRef<FlatList>(null);
   const REPEAT = 3;
@@ -180,34 +234,87 @@ const NavCarousel: React.FC<NavCarouselProps> = ({ tabs, activeTab, onTabPress, 
     () => Array.from({ length: REPEAT }, () => tabs).flat(),
     [tabs]
   );
-  const centerOffset = tabs.length;
+  const [listWidth, setListWidth] = useState(SCREEN_WIDTH);
+  const offsetRef = useRef(0);
+  const band = tabs.length * NAV_ITEM_WIDTH;           // ширина одной копии списка
+  const sidePad = (listWidth - NAV_ITEM_WIDTH) / 2;    // отступ, при котором кнопка стоит по центру
 
-  useEffect(() => {
-    flatListRef.current?.scrollToIndex({ index: centerOffset, animated: false });
-  }, [tabs.length]);
+  const offsetForIndex = useCallback(
+    (index: number) => index * NAV_ITEM_WIDTH - sidePad,
+    [sidePad]
+  );
 
-  const onScrollEnd = useCallback(({ nativeEvent }: any) => {
-    const offsetX = nativeEvent.contentOffset.x;
-    const currentIndex = Math.round(offsetX / NAV_ITEM_WIDTH);
-    if (currentIndex < centerOffset || currentIndex >= centerOffset + tabs.length) {
-      const normalizedIndex = ((currentIndex % tabs.length) + tabs.length) % tabs.length;
-      flatListRef.current?.scrollToIndex({
-        index: centerOffset + normalizedIndex,
-        animated: false,
-      });
+  // Ставит активную вкладку в центр: из трёх её копий берётся ближайшая к текущему центру
+  const centerActive = useCallback((animated: boolean) => {
+    const tabIndex = tabs.findIndex(t => t.id === activeTab);
+    if (tabIndex < 0) return;
+    const centerIndex = (offsetRef.current + sidePad) / NAV_ITEM_WIDTH;
+    let best = tabs.length + tabIndex;
+    for (let k = 0; k < REPEAT; k++) {
+      const idx = k * tabs.length + tabIndex;
+      if (Math.abs(idx - centerIndex) < Math.abs(best - centerIndex)) best = idx;
     }
-  }, [tabs.length, centerOffset]);
+    const offset = offsetForIndex(best);
+    offsetRef.current = offset;
+    flatListRef.current?.scrollToOffset({ offset, animated });
+  }, [tabs, activeTab, sidePad, offsetForIndex]);
 
-  const renderItem = ({ item, index }: { item: (typeof tabs)[0]; index: number }) => {
+  // Первый показ и смена набора вкладок — без анимации, в средней копии
+  const initialised = useRef(false);
+  useEffect(() => {
+    const tabIndex = Math.max(0, tabs.findIndex(t => t.id === activeTab));
+    const offset = offsetForIndex(tabs.length + tabIndex);
+    offsetRef.current = offset;
+    flatListRef.current?.scrollToOffset({ offset, animated: false });
+    initialised.current = true;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tabs.length, listWidth]);
+
+  // Смена активной вкладки (нажатие, свайп по экрану) — плавно в центр
+  useEffect(() => {
+    if (initialised.current) centerActive(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab]);
+
+  // Ушли далеко в крайнюю копию — незаметно переносимся на ту же картинку в средней
+  const normalize = useCallback((x: number) => {
+    let next = x;
+    if (x < band * 0.5) next = x + band;
+    else if (x > band * 1.5) next = x - band;
+    if (next !== x) {
+      offsetRef.current = next;
+      flatListRef.current?.scrollToOffset({ offset: next, animated: false });
+    }
+  }, [band]);
+
+  const onScroll = useCallback(({ nativeEvent }: any) => {
+    offsetRef.current = nativeEvent.contentOffset.x;
+  }, []);
+
+  const onScrollEndDrag = useCallback(({ nativeEvent }: any) => {
+    // Без инерции onMomentumScrollEnd не придёт — нормализуем сразу
+    if (Math.abs(nativeEvent.velocity?.x ?? 0) < 0.05) normalize(nativeEvent.contentOffset.x);
+  }, [normalize]);
+
+  const onMomentumScrollEnd = useCallback(({ nativeEvent }: any) => {
+    normalize(nativeEvent.contentOffset.x);
+  }, [normalize]);
+
+  const snapOffsets = React.useMemo(
+    () => repeated.map((_, i) => offsetForIndex(i)),
+    [repeated, offsetForIndex]
+  );
+
+  const renderItem = ({ item }: { item: (typeof tabs)[0]; index: number }) => {
     const isActive = activeTab === item.id;
     return (
-      <TouchableOpacity
+      <NavButton
         style={[styles.navPhoneItem, { width: NAV_ITEM_WIDTH }]}
         onPress={() => onTabPress(item.id)}
-        activeOpacity={0.6}
-      >
-        <NavIcon icon={item.icon} isActive={isActive} theme={theme} />
-      </TouchableOpacity>
+        icon={item.icon}
+        isActive={isActive}
+        theme={theme}
+      />
     );
   };
 
@@ -217,17 +324,25 @@ const NavCarousel: React.FC<NavCarouselProps> = ({ tabs, activeTab, onTabPress, 
       data={repeated}
       renderItem={renderItem}
       keyExtractor={(item, index) => `${item.id}-${index}`}
+      extraData={activeTab}
       horizontal
       showsHorizontalScrollIndicator={false}
       scrollEventThrottle={16}
-      onScrollEndDrag={onScrollEnd}
-      onMomentumScrollEnd={onScrollEnd}
+      onScroll={onScroll}
+      onScrollEndDrag={onScrollEndDrag}
+      onMomentumScrollEnd={onMomentumScrollEnd}
+      snapToOffsets={snapOffsets}
+      decelerationRate="fast"
+      onLayout={(e) => {
+        const w = e.nativeEvent.layout.width;
+        if (w > 0 && Math.abs(w - listWidth) > 1) setListWidth(w);
+      }}
       getItemLayout={(_, index) => ({
         length: NAV_ITEM_WIDTH,
         offset: NAV_ITEM_WIDTH * index,
         index,
       })}
-      initialScrollIndex={centerOffset}
+      contentOffset={{ x: offsetForIndex(tabs.length + Math.max(0, tabs.findIndex(t => t.id === activeTab))), y: 0 }}
       style={styles.navPhoneRow}
     />
   );
@@ -440,14 +555,14 @@ const MainApp: React.FC = () => {
             {isTablet ? (
               <View style={styles.navTabletRow}>
                 {tabs.map((tab) => (
-                  <TouchableOpacity
+                  <NavButton
                     key={tab.id}
                     onPress={() => handleTabPress(tab.id)}
                     style={styles.navItemTablet}
-                    activeOpacity={0.6}
-                  >
-                    <NavIcon icon={tab.icon} isActive={activeTab === tab.id} theme={theme} />
-                  </TouchableOpacity>
+                    icon={tab.icon}
+                    isActive={activeTab === tab.id}
+                    theme={theme}
+                  />
                 ))}
               </View>
             ) : (
